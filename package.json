@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:plesk": "node scripts/prepare-plesk.mjs && next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
