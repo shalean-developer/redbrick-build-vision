@@ -8,12 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
 import { Phone, MapPin } from "lucide-react";
 import { businessAddress } from "@/lib/site";
 
 export default function ContactPage() {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -26,38 +24,9 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const result = (await response.json().catch(() => null)) as { error?: string } | null;
-
-      if (!response.ok) {
-        throw new Error(result?.error || "We could not send your message. Please try again.");
-      }
-
-      toast({
-        title: "Message Sent!",
-        description: "Your enquiry has been sent to Team Edlick. We'll get back to you as soon as possible.",
-      });
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-      });
-    } catch (error) {
-      toast({
-        title: "Message not sent",
-        description: error instanceof Error ? error.message : "Please try again or call us directly.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    const message = ["Hi Team Edlick, I would like a quote.", "Name: " + formData.name, "Email: " + formData.email, "Phone: " + formData.phone, formData.message].join("\n");
+    window.location.href = "https://wa.me/27685943091?text=" + encodeURIComponent(message);
+    setIsSubmitting(false);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -137,7 +106,8 @@ export default function ContactPage() {
 
             <div>
               <div className="bg-muted p-8 rounded-lg">
-                <h3 className="text-2xl font-bold mb-6">Send Us a Message</h3>
+                <h3 className="text-2xl font-bold mb-6">Request a quote via WhatsApp</h3>
+                <p className="mb-4 text-sm text-muted-foreground">Your details will open in WhatsApp for you to review and send. This preview does not send email.</p>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <Label htmlFor="name">Full Name *</Label>
@@ -160,7 +130,7 @@ export default function ContactPage() {
                   </div>
 
                   <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
-                    {isSubmitting ? "Sending..." : "Send Message"}
+                    {isSubmitting ? "Sending..." : "Continue to WhatsApp"}
                   </Button>
                 </form>
               </div>
