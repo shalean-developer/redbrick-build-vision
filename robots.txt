@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: teamedlick.co.za
+Sitemap: https://teamedlick.co.za/sitemap.xml
