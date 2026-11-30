@@ -1,0 +1,6 @@
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+b/team-edlick/([^?\s]*?)index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*/)?index\.html$ /b/team-edlick/$1 [R=301,L,NE]
+</IfModule>
