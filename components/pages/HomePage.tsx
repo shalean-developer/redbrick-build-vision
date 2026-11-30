@@ -58,8 +58,11 @@ export default function HomePage() {
         locationHubLink={{ href: "/locations/cape-town", label: "Construction services in Cape Town" }}
       />
 
-      <HomeProofSection />
-      <ServiceAreaLinks />
+      <div className="border-b bg-secondary text-secondary-foreground">
+        <div className="container mx-auto grid gap-4 px-4 py-6 text-sm font-semibold sm:grid-cols-3">
+          <span>01 / Residential & commercial</span><span>02 / Cape Town & surrounding areas</span><span>03 / Site-specific written quotes</span>
+        </div>
+      </div>
 
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
@@ -80,15 +83,18 @@ export default function HomePage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="mb-4">Our Services</h2>
+            <h2 className="mb-4">Our construction services</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Choose a service to review scope information and request a site-specific quote.</p>
           </div>
           <HomeCoreServiceShortcuts />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {services.map((service) => <ServiceCard key={service.title} {...service} />)}
           </div>
         </div>
       </section>
+
+      <HomeProofSection />
+      <ServiceAreaLinks />
 
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
