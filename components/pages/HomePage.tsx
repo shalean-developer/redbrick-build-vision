@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import ServiceCard from "@/components/ServiceCard";
+import Image from "next/image";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { whatsappQuoteUrl } from "@/lib/contact";
+
 import ValueCard from "@/components/ValueCard";
 import { ServiceAreaLinks } from "@/components/marketing/ServiceAreaLinks";
 import { HomeProofSection } from "@/components/marketing/HomeProofSection";
@@ -48,51 +50,47 @@ export default function HomePage() {
     <div className="min-h-screen">
       <Navbar />
 
-      <Hero
-        title="Construction & Tiling Services in Cape Town & Surrounding Areas"
-        lead="Construction, renovations, tiling, waterproofing, paving and related building services across the Cape Town metro. Share your site details, scope and timing for a structured quote."
-        trustLine="Cape Town focus · Clear scope, assumptions and next steps"
-        primaryCtaLabel="Request a Quote"
-        whatsappCtaLabel="WhatsApp Us"
-        showCTA
-        locationHubLink={{ href: "/locations/cape-town", label: "Construction services in Cape Town" }}
-      />
-
-      <div className="border-b bg-secondary text-secondary-foreground">
-        <div className="container mx-auto grid gap-4 px-4 py-6 text-sm font-semibold sm:grid-cols-3">
-          <span>01 / Residential & commercial</span><span>02 / Cape Town & surrounding areas</span><span>03 / Site-specific written quotes</span>
-        </div>
-      </div>
-
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="mb-6">Building work with clearer scope and coordination</h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Team Edlick Construction coordinates residential and commercial building scopes across Cape Town. Explore
-              tiling, renovations, waterproofing and other services, then request a quote with your site details and
-              required outcome.
-            </p>
-            <Link href="/about">
-              <Button size="lg" variant="outline">Learn More About Us</Button>
-            </Link>
+      <main>
+      <section className="relative isolate overflow-hidden bg-secondary text-white pt-28 lg:pt-32">
+        <div className="container mx-auto grid items-center gap-10 px-4 pb-16 lg:grid-cols-[1fr_0.95fr] lg:pb-24">
+          <div>
+            <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]"><span className="h-1 w-10 bg-primary" /> Cape Town · Western Cape</p>
+            <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.04] tracking-tight md:text-6xl xl:text-7xl">Built with care.<br/><span className="text-red-400">Finished with purpose.</span></h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">Construction, tiling and renovations in Cape Town. From the first site assessment to the finishing details, we coordinate the work around your property and project requirements.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="gap-3"><Link href="/contact">Request a quote <ArrowUpRight className="h-5 w-5"/></Link></Button>
+              <Button asChild size="lg" variant="outline" className="border-white/50 bg-transparent text-white hover:bg-white hover:text-secondary"><Link href="/projects">Explore our projects</Link></Button>
+            </div>
+            <a href={whatsappQuoteUrl} className="mt-6 inline-block text-sm text-white/80 underline underline-offset-4">Prefer WhatsApp? Talk to our team</a>
+          </div>
+          <div className="relative min-h-[340px] lg:min-h-[510px]">
+            <Image src={assets.serviceConstruction} alt="Team Edlick construction portfolio" fill priority sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover"/>
+            <div className="absolute bottom-0 left-0 bg-primary px-6 py-5 font-bold">Residential &amp; commercial<br/><span className="text-sm font-normal">Construction and improvements</span></div>
           </div>
         </div>
       </section>
-
-      <section className="py-20">
+      <div className="bg-primary text-white"><div className="container mx-auto grid gap-5 px-4 py-6 text-sm font-semibold md:grid-cols-3"><span>01 / Clear project scope</span><span>02 / Coordinated building trades</span><span>03 / Site-specific quotations</span></div></div>
+      <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="mb-4">Our construction services</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Choose a service to review scope information and request a site-specific quote.</p>
+          <div className="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">What we do</p><h2>One team.<br/>Multiple building services.</h2></div>
+            <p className="max-w-lg text-muted-foreground">Explore our construction services, from structural alterations to the finishing touches. Request a quote based on your site and scope.</p>
           </div>
-          <HomeCoreServiceShortcuts />
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {services.map((service) => <ServiceCard key={service.title} {...service} />)}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service, i) => <Link key={service.title} href="/services" className="group relative isolate min-h-[280px] overflow-hidden bg-secondary text-white">
+              <Image src={service.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10"/>
+              <span className="absolute left-4 top-4 bg-primary px-3 py-2 text-xs font-bold">{String(i+1).padStart(2,"0")}</span>
+              <div className="absolute inset-x-0 bottom-0 p-5"><h3 className="flex items-center justify-between gap-2 text-xl font-bold">{service.title}<ArrowUpRight className="h-5 w-5 shrink-0"/></h3><p className="mt-2 text-sm text-white/85">{service.description}</p></div>
+            </Link>)}
           </div>
+          <div className="mt-8"><HomeCoreServiceShortcuts /></div>
         </div>
       </section>
-
+      <section className="bg-muted py-16 lg:py-24"><div className="container mx-auto grid gap-10 px-4 lg:grid-cols-2 lg:items-center">
+        <div className="relative min-h-[340px]"><Image src={assets.aboutTeam} alt="Team Edlick portfolio photograph" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover"/></div>
+        <div><p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">About Team Edlick</p><h2 className="mb-5">A practical approach to better building.</h2><p className="mb-6 text-lg leading-relaxed text-muted-foreground">We coordinate residential and commercial building scopes across Cape Town, with clear assumptions, realistic planning and attention to preparation and finishing.</p><Button asChild size="lg"><Link href="/about">Get to know us <ArrowRight className="ml-2 h-4 w-4"/></Link></Button></div>
+      </div></section>
       <HomeProofSection />
       <ServiceAreaLinks />
 
@@ -118,6 +116,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
