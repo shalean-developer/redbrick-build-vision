@@ -34,7 +34,7 @@ const Hero = ({
   height = "full",
 }: HeroProps) => {
   const heightClasses = {
-    full: "min-h-screen",
+    full: "min-h-[76vh]",
     medium: "min-h-[60vh]",
     small: "min-h-[40vh]",
   };
@@ -52,23 +52,24 @@ const Hero = ({
       />
       <div className="absolute inset-0 bg-gradient-hero" />
 
-      <div className="relative z-10 container mx-auto px-4 py-16 md:py-20 text-center text-white">
-        <h1 className="mb-5 md:mb-6 text-balance">{title}</h1>
+      <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-left text-white">
+        <div className="mb-6 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest"><span className="h-1 w-10 bg-primary" /> Team Edlick Construction</div>
+        <h1 className="mb-5 md:mb-6 max-w-4xl text-balance font-extrabold">{title}</h1>
 
         {lead ? (
-          <p className="text-base md:text-lg mb-4 max-w-2xl mx-auto opacity-[0.96] leading-relaxed animate-fade-in text-pretty">
+          <p className="text-base md:text-lg mb-4 max-w-2xl opacity-[0.96] leading-relaxed animate-fade-in text-pretty">
             {lead}
           </p>
         ) : null}
 
         {subtitle ? (
-          <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-95 animate-fade-in text-pretty">
+          <p className="text-lg md:text-xl mb-8 max-w-3xl opacity-95 animate-fade-in text-pretty">
             {subtitle}
           </p>
         ) : null}
 
         {showCTA && (
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center animate-slide-in-up max-w-lg mx-auto sm:max-w-none">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start items-stretch sm:items-center animate-slide-in-up max-w-lg sm:max-w-none">
             <Link href="/contact" className="sm:flex-initial sm:min-w-[200px]">
               <Button size="lg" className="text-lg w-full">
                 {primaryCtaLabel}
@@ -93,11 +94,11 @@ const Hero = ({
         )}
 
         {trustLine ? (
-          <p className="mt-8 text-sm md:text-base text-white/85 max-w-xl mx-auto">{trustLine}</p>
+          <p className="mt-8 text-sm md:text-base text-white/85 max-w-xl">{trustLine}</p>
         ) : null}
 
         {(showProjectsLink || locationHubLink) ? (
-          <p className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center items-center text-sm">
+          <p className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-6 justify-start items-start sm:items-center text-sm">
             {showProjectsLink ? (
               <Link
                 href="/projects"
@@ -118,7 +119,7 @@ const Hero = ({
         ) : null}
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-2 bg-primary" />
     </section>
   );
 };
