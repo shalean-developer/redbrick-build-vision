@@ -13,20 +13,20 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ title, description, icon: Icon, image }: ServiceCardProps) => {
   return (
-    <Card className="overflow-hidden group hover:shadow-elevated transition-all duration-300">
+    <Card className="overflow-hidden group flex flex-col rounded-md border border-border hover:border-primary/50 hover:shadow-elevated transition-all duration-300">
       {image && (
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={image}
             alt={title}
             fill
-            className="object-cover group-hover:scale-110 transition-transform duration-300"
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
       )}
-      <CardContent className="p-6">
+      <CardContent className="p-6 flex-1">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 bg-primary/10 rounded-lg">
             <Icon className="w-6 h-6 text-primary" />
@@ -35,7 +35,7 @@ const ServiceCard = ({ title, description, icon: Icon, image }: ServiceCardProps
         </div>
         <p className="text-muted-foreground">{description}</p>
       </CardContent>
-      <CardFooter className="px-6 pb-6 pt-0 flex gap-2">
+      <CardFooter className="px-6 pb-6 pt-0 grid grid-cols-1 sm:grid-cols-2 gap-2">
         <Link href="/services" className="flex-1">
           <Button variant="outline" className="w-full">
             Learn More
