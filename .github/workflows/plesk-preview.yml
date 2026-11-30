@@ -1,0 +1,24 @@
+name: Plesk static preview
+on:
+  push:
+    branches: [deploy/plesk-static]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:plesk
+      - run: test -f out/index.html && test -f out/contact/index.html && test -f out/services/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-edlick-plesk
+          path: out/
+          if-no-files-found: error
