@@ -1,0 +1,85 @@
+# Plesk deployment and rollback
+
+## Staging
+
+`https://www.dev.faraios.com/b/team-edlick/` is the static preview. Pushing to `deploy/plesk-static` runs `.github/workflows/plesk-preview.yml`, which builds it and commits the files to `deploy/plesk-public`. Plesk serves that branch.
+
+To undo a staging release, revert the last commit on `deploy/plesk-public`, push, and pull it in Plesk.
+
+## Production
+
+Run this only after the domain works again (see the blocker below).
+
+1. Record the current application revision and DNS records. If a dashboard database exists, back it up (next section).
+2. In Plesk, deploy this repository to `/teamedlick-app`. Node.js 24, production mode, document root `/teamedlick-app/public`, startup file `server.cjs`.
+3. Set environment variables in Plesk:
+   - `DATA_DIR`: a private folder **outside** `/teamedlick-app` and outside every document root, for example `/teamedlick-data`. A deployment replaces the application folder, so data stored inside it could be lost.
+   - `RESEND_API_KEY`, and `CONTACT_FROM` on a domain verified in Resend. Without them enquiries are still saved but nobody is emailed.
+   - `CONTACT_TO`, or set the address in the dashboard.
+4. `npm ci --include=dev && npm run build && npm run db -- migrate`
+5. `npm run admin:create`, then restart the application.
+6. Make sure the proxy sets `X-Real-IP` or `X-Forwarded-For`, and accepts request bodies of 45 MB. Without the header all visitors share one rate limit.
+7. Check: every page, `/sitemap.xml`, one authorised test enquiry with a photo, the dashboard, the notification email. Delete the test enquiry.
+
+## Backups
+
+```sh
+npm run db -- backup            # writes a checked copy to DATA_DIR/backups
+```
+
+This copies the database only. Also copy `DATA_DIR/uploads`. Schedule both daily in Plesk and keep copies on another machine. The privacy policy promises deletion on request, so do not keep backups forever.
+
+## Rollback
+
+- **Code:** stop the app, check out the previous revision, `npm ci --include=dev && npm run build`, start. Versions before 2.0 do not use the database, so leave `DATA_DIR` alone.
+- **Data:** stop the app, move `site.db`, `site.db-wal` and `site.db-shm` aside, copy the backup in as `site.db`, start.
+- **Database version:** `npm run db -- rollback <version>` backs up first. Rolling back to 0 removes every table. The app migrates forward again when it starts, so change the code first.
+
+---
+
+The notes below were made in November 2026.
+## Migration checkpoint — 12 November 2026
+
+- Existing Plesk Git repository points to `shalean-developer/faraios`, master,
+  deploying automatically into `/httpdocs`. It was not modified.
+- Added the correct public HTTPS repository with manual deployment to
+  `/teamedlick-app`, branch `deploy/plesk-20261112`.
+- Deployed application revision `bf38bef46f0b8b8c3136aa1897259984867ba35a`.
+- Selected Node.js 24.22.2, production, application root `/teamedlick-app`,
+  document root `/teamedlick-app/public`, startup file `server.cjs`.
+- Plesk clean install succeeded (355 packages). Initial build failed with EAGAIN
+  after requesting 19 workers; the two-worker configuration then built all 46
+  pages successfully. Node.js enabled, idle pending first request.
+- Certificate named `Lets Encrypt teamedlick.co.za` expired 26 September 2026;
+  apex and www reported Not Secured. Renewal has not been performed.
+- Original apex A record: `216.198.79.1`, TTL 3600, record ID 95214. Existing www
+  CNAME points to `teamedlick.co.za`. No website AAAA record was shown.
+- Edited apex A record to `104.238.222.122` and submitted OK; the DNS zone then
+  required Update. Clicked Update, but browser connection stalled before a
+  post-save observation. CHECK WHETHER APPLIED before making further changes.
+- Mail and verification DNS records were not edited. Vercel was not removed.
+- Outstanding: confirm applied/public DNS and authoritative nameservers, renew
+  SSL, verify Passenger origin/public HTTPS, configure RESEND_API_KEY securely,
+  and verify contact delivery with an authorized test. The Allanux client-area
+  session redirected to login when opening Domains.
+
+## Public DNS and registry blocker confirmed
+
+On 12 November 2026:
+
+- Verified the saved Plesk apex A record is `104.238.222.122`, with www CNAME
+  pointing to apex. The previous Update completed.
+- Local hosting resolver sees those records, but independent Cloudflare
+  (1.1.1.1) and Google (8.8.8.8) resolvers return ENOTFOUND for public A and NS.
+- With owner consent to Let's Encrypt terms, attempted apex + www HTTP-01 SSL
+  issuance. It failed with ACME DNS NXDOMAIN, not an application build error.
+- Queried the official CO.ZA registry WHOIS server
+  `coza-whois.registry.net.za:43` for `teamedlick.co.za`:
+  registrar Absolute Hosting (`https://absolutehosting.co.za/`), registry expiry
+  `2026-10-24T19:04:30Z`, updated `2026-11-03T19:15:12Z`;
+  statuses inactive, pendingDelete, serverHold, clientTransferProhibited and
+  serverTransferProhibited. Registered nameservers are ns1/ns2.allanuxweb.co.za.
+- Root blocker is domain registration expiry/hold. Owner must arrange renewal
+  or restoration with Absolute Hosting; no purchase or payment was made.
+- Once registrar restores the domain and public delegation resolves, retry SSL,
+  verify Passenger and public HTTPS, and configure/verify contact email.

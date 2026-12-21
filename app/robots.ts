@@ -1,23 +1,9 @@
-export const dynamic = "force-static";
-
 import type { MetadataRoute } from "next";
-import { siteOrigin } from "@/lib/site";
+import { isPreview, siteOrigin } from "@/lib/site";
 
-/**
- * Production robots.txt at /robots.txt
- * Replaces any static public/robots.txt (removed) so the sitemap URL stays canonical to teamedlick.co.za.
- */
+export const dynamic = "force-static";
+/** /admin is kept out of search results with a noindex tag rather than listed here for everyone to read. */
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        // Do not disallow /_next/* (can affect asset discovery). No app/api routes today.
-        disallow: ["/api/"],
-      },
-    ],
-    sitemap: `${siteOrigin}/sitemap.xml`,
-    host: new URL(siteOrigin).host,
-  };
+  return isPreview ? { rules: { userAgent: "*", disallow: "/" } }
+    : { rules: { userAgent: "*", allow: ["/", "/api/media/"], disallow: "/api/" }, sitemap: `${siteOrigin}/sitemap.xml` };
 }

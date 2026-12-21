@@ -15,11 +15,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build:plesk
-      - run: test -f out/index.html && test -f out/contact/index.html && test -f out/services/index.html
+      - run: npm run build:preview
+      - run: test -f out/index.html && test -f out/.htaccess && test ! -e out/admin && test -f out/contact/index.html && test -f out/services/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: team-edlick-plesk
+          include-hidden-files: true
           path: out/
           if-no-files-found: error
       - name: Publish generated files to Plesk branch

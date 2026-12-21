@@ -13,7 +13,7 @@ Example:
 `public/projects/evidence/te-2026-001/before-01.jpg`
 `public/projects/evidence/te-2026-001/after-01.jpg`
 
-The upload itself can be done later. The SEO code is now prepared for those paths through `projectRegister` in `lib/project-evidence.ts`.
+The upload itself can be done later. The SEO code is now prepared for those paths through the Projects page of the dashboard.
 
 ## One project = one completed customer job
 

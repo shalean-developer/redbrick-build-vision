@@ -1,73 +1,45 @@
-# Welcome to your Lovable project
+# Team Edlick Construction
 
-## Project info
+Website and staff dashboard for Team Edlick Construction, Bellville, Cape Town. Next.js, React and TypeScript, with a SQLite database built into Node.js. There is no separate database server.
 
-**URL**: https://lovable.dev/projects/3eac01bf-52e6-4049-8356-b031a67f413c
+The repository is called `redbrick-build-vision`; the business and the website are Team Edlick. The name is set in `lib/site.ts`.
 
-## How can I edit this code?
+## Run it
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/3eac01bf-52e6-4049-8356-b031a67f413c) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Node.js 22.13 or newer.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+cp .env.example .env.local
+npm run admin:create   # asks for the first administrator's email and password
+npm run dev            # website at http://localhost:3000, dashboard at /admin
 ```
 
-**Edit a file directly in GitHub**
+## Check it
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run lint && npm run typecheck && npm test
+npm run build && npm run test:e2e
+```
 
-**Use GitHub Codespaces**
+Browser tests use their own database in `test-results/` and a fake email service. They never touch real data or send real email.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Where things are
 
-## What technologies are used for this project?
+| Path | What it holds |
+| --- | --- |
+| `app/(site)` | Public pages |
+| `app/admin` | Staff dashboard |
+| `app/api/contact` | Receives quote requests and job applications |
+| `lib/services.ts`, `lib/projects.ts`, `lib/blog.ts` | Website content that changes rarely |
+| `lib/server` | Database, sign-in, files and email. Never sent to the browser |
+| `DATA_DIR` (default `data/`) | Private data: `site.db`, `uploads/`, `backups/`. Never committed |
 
-This project is built with:
+Staff manage enquiries, customers, quotations, new projects with photos, testimonials and accounts in the dashboard. Service text, guides and page titles stay in the code, where each change is reviewed and can be undone.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Two kinds of build
 
-## How can I deploy this project?
+- `npm run build`: the full site. Needs a Node.js host.
+- `npm run build:preview`: static files for staging in `out/`. No dashboard; forms open WhatsApp; hidden from search engines.
 
-Simply open [Lovable](https://lovable.dev/projects/3eac01bf-52e6-4049-8356-b031a67f413c) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+See [deployment and rollback](docs/plesk-deployment.md), [release report](docs/release-2.0.md) and [audit](docs/audit-2026.md).
