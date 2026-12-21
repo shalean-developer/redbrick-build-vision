@@ -1,2 +1,7 @@
-:HL["/b/team-edlick/_next/static/chunks/12w.r~ldg8c7p.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"locations","param":null,"prefetchHints":0,"slots":{"children":{"name":"bellville","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"x_HRIOkLL-frf5idvZx27"}
+:HL["/b/team-edlick/_next/static/chunks/0u96q9h7hbhju.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":"bellville","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"locations","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(site)","h":32,"c":"$Q2"}]]
+0:{"b":"lfSF1JqBorEGC0T2KhJRN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

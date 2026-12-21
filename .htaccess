@@ -1,4 +1,11 @@
 DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /b/team-edlick/404.html
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+b/team-edlick/([^?\s]*?)index\.html(?:[?\s]) [NC]
