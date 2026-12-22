@@ -16,6 +16,8 @@ On 22 December 2026 `teamedlick.co.za` was registered, resolving and served over
    - `DATA_DIR`: a private folder outside `/teamedlick-app` and every document root, for example `/var/www/vhosts/teamedlick.co.za/teamedlick-data`. Use the full path.
    - `RESEND_API_KEY` and `CONTACT_FROM` (an address on a domain verified in Resend). Without them enquiries are saved but nobody is emailed.
    - `CONTACT_TO`, or set the address in the dashboard.
+On this server **Deploy now** also installs, builds and restarts by itself (about a minute), so steps 4 and 6 are only needed if that fails. Keep folders in `public` from sharing a name with a page: LiteSpeed adds a slash to them.
+
 4. Click **NPM install**. Then **Run script**: `build`. It creates the database. The build does not need the development packages.
 5. **Run script**: `admin:create -- you@example.com Your Name`. It shows a temporary password once. Change it under Settings.
 6. **Restart App**.

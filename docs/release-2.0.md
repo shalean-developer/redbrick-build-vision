@@ -4,7 +4,7 @@
 
 - **Staging:** built files are on `deploy/plesk-public` (`64021e9`). Plesk does not fetch that branch by itself: on 22 December 2026 `https://www.dev.faraios.com/b/team-edlick/` still showed an older design. Pull the branch in Plesk to finish.
 - **GitHub Actions:** no job has run. GitHub refused to start them because the account is locked over a billing issue. The results below come from running the same steps by hand.
-- **Production:** ready to deploy, not deployed. `teamedlick.co.za` works again (checked 22 December 2026) and still shows the earlier design. Steps: [plesk-deployment.md](plesk-deployment.md).
+- **Production:** live at `https://teamedlick.co.za` since 22 December 2026, release 2.0.2 (`fbcf3a0`). All 65 pages checked on the live site. The version before 2.0 is `bf38bef`. Data is in `/var/www/vhosts/teamedlick.co.za/teamedlick-data`.
 
 ## Changed
 
@@ -67,7 +67,7 @@ Run on 22 December 2026 after a clean `npm ci`.
 | Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 16 public and 7 dashboard pages, phone and desktop |
 | `server.cjs`, admin creation, backup, rollback, restore | Pass |
 
-Not tested: real email delivery (no Resend key), the full site on Plesk, Safari and Firefox, physical phones, and page speed on the real host.
+Not tested: a real enquiry on the live site, real email delivery (no Resend key), Safari and Firefox, physical phones, and page speed on the real host.
 
 Do not host the full site on Vercel or similar serverless hosting: it has no permanent disk, so enquiries, uploads and accounts would not be kept.
 
