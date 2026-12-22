@@ -13,7 +13,7 @@ export const metadata = pageMetadata("/services", "Building and Renovation Servi
 export default function ServicesPage() {
   return (
     <>
-      <PageHead title="Construction services in Cape Town" lead="Eight trades, one team. Choose a single service, or ask us to plan several together." trail={[{ name: "Services", path: "/services" }]} />
+      <PageHead title="Our building and renovation services" lead="Eight trades, one team. Choose a single service, or ask us to plan several together." trail={[{ name: "Services", path: "/services" }]} />
       <section className="band"><div className="wrap rows">
         {services.map((s) => (
           <Link className="row" key={s.slug} href={`/services/${s.slug}`}>

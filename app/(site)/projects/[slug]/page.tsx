@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/PageHead";
 import { ProjectCard, stageLabel } from "@/components/ProjectCard";
 import { QuoteBand } from "@/components/QuoteBand";
+import { shareImage } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { getProjects } from "@/lib/server/content";
@@ -18,7 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   if (!p) return {};
   const image = p.images[0].src;
-  return pageMetadata(`/projects/${p.slug}`, `${p.title} | Team Edlick Projects`, p.description || `${p.title}, a Team Edlick project.`, { image: typeof image === "string" ? image : image.src });
+  const end = ` ${getService(p.service)!.name} work by Team Edlick Construction, ${p.location || "Cape Town"}.`;
+  const intro = p.description || `${p.title}.`;
+  const description = intro.length + end.length <= 170 ? intro + end : intro;
+  return pageMetadata(`/projects/${p.slug}`, `${p.title} | Team Edlick Projects`, description, { image: shareImage(p.slug) ?? (typeof image === "string" ? image : image.src) });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -31,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
       <section className="band" style={{ paddingTop: "clamp(26px, 3vw, 44px)" }}><div className="wrap">
         <Crumbs trail={[{ name: "Projects", path: "/projects" }, { name: p.title, path: `/projects/${p.slug}` }]} />
         <div className="split l start">
-          <div className="gallery">{p.images.map((i, n) => <Image key={n} src={i.src} alt={i.alt} width={i.width} height={i.height} sizes="(min-width: 900px) 55vw, 92vw" priority={n === 0} />)}</div>
+          <div className="gallery">{p.images.map((i, n) => <Image key={n} src={i.src} alt={i.alt} width={i.width} height={i.height} sizes="(min-width: 900px) 55vw, 92vw" priority={n === 0} fetchPriority={n === 0 ? "high" : undefined} />)}</div>
           <div className="flow stay">
             <h1 style={{ fontSize: "clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem)" }}>{p.title}</h1>
             {p.description && <p className="lead">{p.description}</p>}

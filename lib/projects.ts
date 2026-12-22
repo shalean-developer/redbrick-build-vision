@@ -60,3 +60,7 @@ export const portfolio: Project[] = [
 
 /** The photo that represents each service. */
 export const serviceImage = (slug: string) => portfolio.find((p) => p.service === slug)!.images[0];
+
+/** 1200 x 630 crops for WhatsApp, Facebook and search previews. Dashboard projects use their own first photo. */
+export const shareImage = (projectSlug: string) => (portfolio.some((p) => p.slug === projectSlug) ? `/share/${projectSlug}.jpg` : undefined);
+export const serviceShareImage = (service: string) => { const p = portfolio.find((x) => x.service === service); return p && shareImage(p.slug); };

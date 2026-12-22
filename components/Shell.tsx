@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Header } from "./Header";
 import { services } from "@/lib/services";
-import { businessAddress, primaryBusinessPhone, primaryPhoneDisplay, publicPath, reviewsUrl, secondaryBusinessPhone, secondaryPhoneDisplay, siteName, slogan, whatsappUrl } from "@/lib/site";
+import { businessAddress, mapUrl, openingHours, primaryBusinessPhone, primaryPhoneDisplay, publicPath, reviewsUrl, secondaryBusinessPhone, secondaryPhoneDisplay, siteName, slogan, whatsappUrl } from "@/lib/site";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -22,14 +22,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </div>
             <nav aria-label="Services"><h2>Services</h2><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
             <nav aria-label="Company"><h2>Company</h2><ul>
-              <li><Link href="/projects">Projects</Link></li><li><Link href="/about">About us</Link></li><li><Link href="/blog">Building guides</Link></li>
+              <li><Link href="/projects">Projects</Link></li><li><Link href="/about">About us</Link></li><li><Link href="/locations">Areas we serve</Link></li><li><Link href="/blog">Building guides</Link></li>
               <li><Link href="/faq">Questions</Link></li><li><Link href="/careers">Work with us</Link></li><li><Link href="/partners/shalean-cleaning-services">Cleaning referrals</Link></li>
             </ul></nav>
-            <nav aria-label="Areas and contact"><h2>Get in touch</h2><ul>
+            <nav aria-label="Get in touch"><h2>Get in touch</h2><ul>
               <li><Link href="/contact">Request a quote</Link></li><li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a href={reviewsUrl} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
-              <li><Link href="/locations">All areas</Link></li><li><Link href="/locations/cape-town">Cape Town</Link></li><li><Link href="/locations/bellville">Bellville</Link></li>
-            </ul></nav>
+              <li><a href={mapUrl} target="_blank" rel="noopener noreferrer">Find us on Google Maps</a></li>
+            </ul>
+              <dl className="hours">{openingHours.map((h) => <div key={h.label}><dt>{h.label}</dt><dd>{h.text}</dd></div>)}</dl></nav>
           </div>
           <div className="base">
             <span>© {new Date().getFullYear()} {siteName}</span>

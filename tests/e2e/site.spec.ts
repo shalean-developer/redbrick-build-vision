@@ -25,7 +25,7 @@ test("every page works: links, titles, headings, images, widths and console", as
   const problems: string[] = [];
   page.on("console", (m) => { if (m.type() === "error") problems.push(`${page.url()}: ${m.text()}`); });
   page.on("pageerror", (e) => problems.push(`${page.url()}: ${e.message}`));
-  const queue = ["/"], seen = new Set<string>(), titles = new Map<string, string>(), descriptions = new Map<string, string>();
+  const queue = ["/"], seen = new Set<string>(), titles = new Map<string, string>(), descriptions = new Map<string, string>(), headings = new Map<string, string>(), shares = new Set<string>();
   while (queue.length) {
     const url = queue.pop()!;
     if (seen.has(url)) continue;
@@ -39,6 +39,7 @@ test("every page works: links, titles, headings, images, widths and console", as
       return {
         title: document.title, description: document.querySelector<HTMLMetaElement>("meta[name=description]")?.content ?? "",
         canonical: document.querySelector<HTMLLinkElement>("link[rel=canonical]")?.href, og: document.querySelector<HTMLMetaElement>("meta[property='og:image']")?.content,
+        heading: document.querySelector("h1")?.textContent ?? "",
         h1: heads.filter((h) => h === 1).length, jump: heads.some((h, i) => i > 0 && h > heads[i - 1] + 1), dup: ids.filter((x, i) => ids.indexOf(x) !== i),
         broken: [...document.images].filter((i) => i.offsetParent && !i.naturalWidth).map((i) => i.src), noAlt: [...document.images].filter((i) => !i.hasAttribute("alt")).length,
         links: [...document.querySelectorAll<HTMLAnchorElement>("a[href]")].map((a) => a.href),
@@ -52,9 +53,10 @@ test("every page works: links, titles, headings, images, widths and console", as
     if (info.broken.length || info.noAlt) bad(`images ${info.broken} without alt ${info.noAlt}`);
     if (info.canonical !== `https://teamedlick.co.za${url === "/" ? "/" : url}`) bad(`canonical ${info.canonical}`);
     if (!info.og || !info.schema.includes("graph")) bad("sharing image or business data missing");
-    if (info.description.length < 60 || info.description.length > 180) bad(`description has ${info.description.length} characters`);
-    if (info.title.length > 85) bad(`title has ${info.title.length} characters`);
-    for (const [map, value] of [[titles, info.title], [descriptions, info.description]] as const) { if (map.has(value)) bad(`same title or description as ${map.get(value)}`); map.set(value, url); }
+    if (info.description.length < 100 || info.description.length > 175) bad(`description has ${info.description.length} characters`);
+    if (info.title.length > 65) bad(`title has ${info.title.length} characters`);
+    for (const [map, value] of [[titles, info.title], [descriptions, info.description], [headings, info.heading]] as const) { if (map.has(value)) bad(`same title, description or heading as ${map.get(value)}`); map.set(value, url); }
+    if (info.og) shares.add(new URL(info.og).pathname);
     for (const width of [320, 390, 768, 1024, 1141, 1440, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) bad(`wider than a ${width}px screen`);
@@ -62,6 +64,8 @@ test("every page works: links, titles, headings, images, widths and console", as
     for (const link of info.links) { const u = new URL(link); if (u.host === new URL(page.url()).host) queue.push(u.pathname); }
   }
   expect(problems).toEqual([]);
+  for (const icon of ["/favicon.ico", "/apple-touch-icon.png", ...shares]) expect([icon, (await request.get(icon)).status()]).toEqual([icon, 200]);
+  expect(shares.size).toBeGreaterThan(10);
   expect(seen.size).toBeGreaterThan(62);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>https:\/\/teamedlick\.co\.za(.*?)<\/loc>/g)].map((m) => m[1] || "/");

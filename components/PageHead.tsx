@@ -11,7 +11,7 @@ export function Crumbs({ trail }: { trail: Crumb[] }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <JsonLd data={crumbSchema(full)} />
-      <ol>{full.map((c, i) => <li key={c.path}>{i < full.length - 1 ? <Link href={c.path}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
+      <ol>{full.map((c, i) => <li key={c.path}>{i < full.length - 1 ? <Link href={c.path}>{c.name}</Link> : <span className="here" aria-current="page">{c.name}</span>}</li>)}</ol>
     </nav>
   );
 }
@@ -23,7 +23,7 @@ export function PageHead({ title, lead, trail, image, children }: { title: strin
         <Crumbs trail={trail} />
         <div className={image ? "split" : undefined}>
           <div><h1>{title}</h1><p className="lead">{lead}</p>{children}</div>
-          {image && <Image className="photo" src={image.src} alt={image.alt} sizes="(min-width: 900px) 46vw, 92vw" priority />}
+          {image && <Image className="photo" src={image.src} alt={image.alt} sizes="(min-width: 900px) 46vw, 92vw" priority fetchPriority="high" />}
         </div>
       </div>
     </section>
