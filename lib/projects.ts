@@ -1,14 +1,14 @@
 import type { StaticImageData } from "next/image";
-import construction from "@/public/projects/gallery/edlick-01.png";
-import tiling from "@/public/projects/gallery/edlick-02.png";
-import painting from "@/public/projects/gallery/edlick-03.png";
-import decking from "@/public/projects/gallery/edlick-04.png";
-import paving from "@/public/projects/gallery/edlick-05.png";
-import waterproofing from "@/public/projects/gallery/edlick-06.png";
-import renovations from "@/public/projects/gallery/edlick-07.png";
-import plumbing from "@/public/projects/gallery/edlick-08.png";
-import shelving from "@/public/projects/gallery/edlick-09.png";
-import coating from "@/public/projects/gallery/edlick-10.png";
+import construction from "@/assets/gallery/edlick-01.png";
+import tiling from "@/assets/gallery/edlick-02.png";
+import painting from "@/assets/gallery/edlick-03.png";
+import decking from "@/assets/gallery/edlick-04.png";
+import paving from "@/assets/gallery/edlick-05.png";
+import waterproofing from "@/assets/gallery/edlick-06.png";
+import renovations from "@/assets/gallery/edlick-07.png";
+import plumbing from "@/assets/gallery/edlick-08.png";
+import shelving from "@/assets/gallery/edlick-09.png";
+import coating from "@/assets/gallery/edlick-10.png";
 
 export type ProjectImage = { src: string | StaticImageData; alt: string; width?: number; height?: number };
 export type Project = {

@@ -72,3 +72,10 @@ test("guides are plain, and every link in them goes to a real page", () => {
     expect(getService(post.service), post.slug).toBeTruthy();
   }
 });
+
+test("no public folder shares its name with a page", () => {
+  // Plesk adds a slash to the address of a real folder and Next.js removes it again, which never ends.
+  const pages = readdirSync("app/(site)").concat("admin", "api");
+  const folders = readdirSync("public", { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
+  expect(folders.filter((f) => pages.includes(f))).toEqual([]);
+});
