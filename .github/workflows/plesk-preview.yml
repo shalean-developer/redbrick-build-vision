@@ -1,0 +1,43 @@
+name: Plesk static preview
+on:
+  push:
+    branches: [deploy/plesk-static]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:preview
+      - run: test -f out/index.html && test -f out/.htaccess && test ! -e out/admin && test -f out/contact/index.html && test -f out/services/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-edlick-plesk
+          include-hidden-files: true
+          path: out/
+          if-no-files-found: error
+      - name: Publish generated files to Plesk branch
+        if: github.ref == 'refs/heads/deploy/plesk-static'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin deploy/plesk-public || true
+          if git show-ref --verify --quiet refs/remotes/origin/deploy/plesk-public; then
+            git worktree add --detach /tmp/edlick-public origin/deploy/plesk-public
+          else
+            git worktree add --detach /tmp/edlick-public HEAD
+            git -C /tmp/edlick-public switch --orphan deploy/plesk-public
+          fi
+          rsync -a --delete --exclude=.git out/ /tmp/edlick-public/
+          git -C /tmp/edlick-public add -A
+          if ! git -C /tmp/edlick-public diff --cached --quiet; then
+            git -C /tmp/edlick-public commit -m "Publish static Team Edlick website ${GITHUB_SHA}"
+          fi
+          git -C /tmp/edlick-public push origin HEAD:refs/heads/deploy/plesk-public
