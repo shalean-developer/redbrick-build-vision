@@ -1,4 +1,7 @@
-// Creates an administrator, or resets the password of an existing one. The password is asked for, never passed as an argument.
+// Creates an administrator, or resets the password of an existing one.
+//   npm run admin:create                               asks for the details
+//   npm run admin:create -- you@example.com Your Name  makes a random password and shows it once (for Plesk, which cannot ask)
+import { randomBytes } from "node:crypto";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 import { openDatabase } from "../lib/server/open-db.mjs";
@@ -14,9 +17,10 @@ const ask = async (q, secret = false) => {
   hide = false; if (secret) process.stdout.write("\n");
   return value;
 };
-const email = (await ask("Email: ")).trim().toLowerCase();
-const name = (await ask("Name: ")).trim();
-const password = await ask(`Password (at least ${minPasswordLength} characters, not shown): `, true);
+const [argEmail, ...argName] = process.argv.slice(2);
+const email = (argEmail ?? await ask("Email: ")).trim().toLowerCase();
+const name = (argEmail ? argName.join(" ") || "Administrator" : await ask("Name: ")).trim();
+const password = argEmail ? randomBytes(15).toString("base64url") : await ask(`Password (at least ${minPasswordLength} characters, not shown): `, true);
 rl.close();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name || password.length < minPasswordLength) {
   console.error(`Enter an email, a name and a password of at least ${minPasswordLength} characters.`);
@@ -27,3 +31,4 @@ db.prepare("INSERT INTO users (email, name, role, password_hash, created_at) VAL
   .run(email, name, await hashPassword(password), new Date().toISOString());
 db.prepare("DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)").run(email);
 console.log(`${email} can now sign in at /admin`);
+if (argEmail) console.log(`Temporary password: ${password}\nChange it under Settings after you sign in. It is not shown again.`);

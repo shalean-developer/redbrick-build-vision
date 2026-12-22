@@ -9,10 +9,13 @@ const csp = [
   "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
 ].join("; ");
 
+/** Leaves the tests out, so the server can build without the test packages. `npm run typecheck` still covers them. */
+const typescript = { tsconfigPath: "tsconfig.build.json" };
+
 const nextConfig: NextConfig = preview
-  ? { reactStrictMode: true, output: "export", basePath: process.env.NEXT_PUBLIC_BASE_PATH, trailingSlash: true, images: { unoptimized: true } }
+  ? { reactStrictMode: true, typescript, output: "export", basePath: process.env.NEXT_PUBLIC_BASE_PATH, trailingSlash: true, images: { unoptimized: true } }
   : {
-      reactStrictMode: true,
+      reactStrictMode: true, typescript,
       poweredByHeader: false,
       // Shared Plesk hosting refuses to start many build workers.
       experimental: { cpus: 2, serverActions: { bodySizeLimit: "45mb" } },

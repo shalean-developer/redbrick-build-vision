@@ -8,18 +8,20 @@ To undo a staging release, revert the last commit on `deploy/plesk-public`, push
 
 ## Production
 
-Run this only after the domain works again (see the blocker below).
+On 22 December 2026 `teamedlick.co.za` was registered, resolving and served over HTTPS again, still with the design from before 2.0. The release is on `deploy/plesk-20261112`. The last version before it is `ce813d8`.
 
-1. Record the current application revision and DNS records. If a dashboard database exists, back it up (next section).
-2. In Plesk, deploy this repository to `/teamedlick-app`. Node.js 24, production mode, document root `/teamedlick-app/public`, startup file `server.cjs`.
-3. Set environment variables in Plesk:
-   - `DATA_DIR`: a private folder **outside** `/teamedlick-app` and outside every document root, for example `/teamedlick-data`. A deployment replaces the application folder, so data stored inside it could be lost.
-   - `RESEND_API_KEY`, and `CONTACT_FROM` on a domain verified in Resend. Without them enquiries are still saved but nobody is emailed.
+1. **Files:** Domains, teamedlick.co.za, Git. Pull and deploy `deploy/plesk-20261112` to `/teamedlick-app`.
+2. **Node.js:** version 22.13 or newer (24 was selected), production mode, document root `/teamedlick-app/public`, startup file `server.cjs`.
+3. **Environment variables**, before the first build:
+   - `DATA_DIR`: a private folder outside `/teamedlick-app` and every document root, for example `/var/www/vhosts/teamedlick.co.za/teamedlick-data`. Use the full path.
+   - `RESEND_API_KEY` and `CONTACT_FROM` (an address on a domain verified in Resend). Without them enquiries are saved but nobody is emailed.
    - `CONTACT_TO`, or set the address in the dashboard.
-4. `npm ci --include=dev && npm run build && npm run db -- migrate`
-5. `npm run admin:create`, then restart the application.
-6. Make sure the proxy sets `X-Real-IP` or `X-Forwarded-For`, and accepts request bodies of 45 MB. Without the header all visitors share one rate limit.
-7. Check: every page, `/sitemap.xml`, one authorised test enquiry with a photo, the dashboard, the notification email. Delete the test enquiry.
+4. Click **NPM install**. Then **Run script**: `build`. It creates the database. The build does not need the development packages.
+5. **Run script**: `admin:create -- you@example.com Your Name`. It shows a temporary password once. Change it under Settings.
+6. **Restart App**.
+7. Check every page, `/sitemap.xml`, one test enquiry with a photo, the dashboard and the notification. Delete the test enquiry. Then submit the sitemap in Google Search Console.
+
+Expect a few minutes of errors between steps 1 and 6. The proxy must send `X-Real-IP` or `X-Forwarded-For` and accept 45 MB requests.
 
 ## Backups
 

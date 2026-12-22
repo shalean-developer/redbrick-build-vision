@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: `http://localhost:${port}`, channel: process.env.CI ? undefined : "chrome", trace: "retain-on-failure" },
   webServer: {
-    command: `node tests/e2e/prepare.mjs && npx next start -p ${port}`,
+    command: `node tests/e2e/prepare.mjs && PORT=${port} node server.cjs`,
     url: `http://localhost:${port}/robots.txt`,
     env: { DATA_DIR: "test-results/data", ALLOW_HTTP_COOKIES: "1", RESEND_API_KEY: "test", RESEND_URL: "http://localhost:3211/" },
   },
