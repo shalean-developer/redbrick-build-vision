@@ -2,7 +2,7 @@
 
 ## Staging
 
-`https://www.dev.faraios.com/b/team-edlick/` is the static preview. Pushing to `deploy/plesk-static` runs `.github/workflows/plesk-preview.yml`, which builds it and commits the files to `deploy/plesk-public`. Plesk serves that branch.
+`https://www.dev.faraios.com/b/team-edlick/` is the static preview. Pushing to `deploy/plesk-static` runs `.github/workflows/plesk-preview.yml`, which builds it and commits the files to `deploy/plesk-public`. Then pull that branch in Plesk under Git; it does not update by itself.
 
 To undo a staging release, revert the last commit on `deploy/plesk-public`, push, and pull it in Plesk.
 

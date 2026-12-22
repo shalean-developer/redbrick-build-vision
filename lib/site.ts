@@ -2,6 +2,9 @@
 export const siteOrigin = "https://teamedlick.co.za";
 export const siteName = "Team Edlick Construction";
 export const legalName = "Team Edlick PVT Ltd";
+export const slogan = "Building homes to envy";
+/** Confirmed by the owner in December 2026. If the business registers, quotations need a VAT line first. */
+export const vatNote = "Team Edlick is not registered for VAT, so no VAT is charged.";
 
 export const businessAddress = {
   streetAddress: "17 Postma St",
@@ -11,7 +14,11 @@ export const businessAddress = {
   addressCountry: "ZA",
   displayLines: ["17 Postma St", "Bellville, Cape Town, 7530", "Western Cape, South Africa"],
 } as const;
-export const mapUrl = "https://www.google.com/maps/search/?api=1&query=17%20Postma%20St%2C%20Bellville%2C%20Cape%20Town%2C%207530";
+const placeId = "ChIJO_q6gexRzB0RlEkX2J1moA8";
+export const mapUrl = `https://www.google.com/maps/search/?api=1&query=Team%20Edlick%20PVT%20Ltd%2C%2017%20Postma%20St%2C%20Bellville&query_place_id=${placeId}`;
+/** Reviews live on Google. Link to them rather than copying ratings or quotes, which go out of date. */
+export const reviewsUrl = `https://search.google.com/local/reviews?placeid=${placeId}`;
+export const writeReviewUrl = `https://search.google.com/local/writereview?placeid=${placeId}`;
 
 export const primaryBusinessPhone = "+27685943091";
 export const primaryPhoneDisplay = "068 594 3091";

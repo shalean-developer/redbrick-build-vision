@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { expect, test } from "vitest";
 import { csvCell, whatsappNumber } from "@/lib/admin";
 import { blogPosts } from "@/lib/blog";
-import { openRoles } from "@/lib/careers";
+import { areas } from "@/lib/locations";
 import { checkEnquiry, enquiryText, readEnquiry } from "@/lib/enquiry";
 import { parseItems, quoteTotal, rand } from "@/lib/money";
 import { portfolio, serviceImage } from "@/lib/projects";
@@ -50,9 +50,15 @@ test("services, projects and guides refer to each other correctly", () => {
   expect(new Set(portfolio.map((p) => p.slug)).size).toBe(portfolio.length);
   for (const p of portfolio) { expect(getService(p.service)).toBeTruthy(); expect(p.completedOn + p.stage).toBe(""); }
 });
-test("unconfirmed job adverts stay hidden", () => expect(openRoles.filter((r) => r.confirmed)).toEqual([]));
+test("area pages are complete and written individually", () => {
+  const own = ["slug", "name", "description", "lead", "about"] as const;
+  for (const k of own) expect(new Set(areas.map((a) => a[k])).size, k).toBe(areas.length);
+  const lines = areas.flatMap((a) => [...a.checks, ...a.jobs.map((j) => j.why)]);
+  expect(lines.filter((l, i) => lines.indexOf(l) !== i)).toEqual([]);
+  for (const a of areas) { expect(a.jobs).toHaveLength(3); for (const j of a.jobs) expect(getService(j.service), j.service).toBeTruthy(); }
+});
 
 test("claims without evidence do not return to the public site", () => {
   const files = ["app/(site)", "components", "lib"].flatMap((d) => readdirSync(d, { recursive: true }).map((f) => `${d}/${f}`)).filter((f) => /\.tsx?$/.test(f) && existsSync(f));
-  for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(/24 hours|one business day|certified professionals|James M|Dock Road|100\+/i);
+  for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(/24 hours|one business day|certified professionals|James M|maintains appropriate insurance|Dock Road|100\+/i);
 });

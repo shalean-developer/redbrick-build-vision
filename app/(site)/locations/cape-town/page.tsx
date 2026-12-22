@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { LocationPage } from "@/components/LocationPage";
+import { areas } from "@/lib/locations";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -7,11 +9,10 @@ export const metadata = pageMetadata(path, "Construction Services Cape Town | Te
   "Construction, tiling, renovation, waterproofing and paving across Cape Town, from the Atlantic Seaboard to the northern suburbs. What affects cost, and how to get a quote.");
 
 export default function CapeTownPage() {
-  return <LocationPage name="Cape Town" path={path}
+  return <LocationPage name="Cape Town" path={path} heading="Construction services in Cape Town" photo="painting"
     lead="Building, renovation and finishing work for homes and businesses, from the Atlantic Seaboard to the northern suburbs."
-    intro="Each service has one page that explains what is included, what affects the price and the questions people ask. Choose the one closest to your project."
-    suburbs={["Claremont", "Sea Point", "Bellville", "Observatory", "Rondebosch", "Camps Bay", "Woodstock", "Milnerton", "Durbanville", "Table View"]}
-    localTitle="What affects building costs in Cape Town" local="Moisture, salt air and wind-driven rain are hard on buildings near the coast. Adhesives, membranes, fixings and paint have to be chosen with that in mind."
+    localTitle="What affects building costs in Cape Town" local="Moisture, salt air and wind-driven rain are hard on buildings near the coast. Adhesives, membranes, fixings and paint have to be chosen with that in mind. Inland, clay soils, slopes and older pipework matter more."
     factors={["Access, parking, lifts, scaffolding and working-hour rules", "Damp, salt damage, cracks and surfaces that need repair first", "Materials, tile sizes, waterproofing systems and level of finish", "How many trades must follow each other"]}
-    sendTitle="What to send for a quicker quote" send={["The suburb and type of property", "Photos or drawings of the area", "Rough measurements or quantities", "When you would like to start, and any estate rules", "Whether you have already chosen materials"]} />;
+    nearby={<><p>Each service has its own page on what is included, what affects the price and the questions people ask.</p>
+      <p>Building work differs from one suburb to the next. Read about {areas.map((a, i, l) => <span key={a.slug}>{i > 0 && (i === l.length - 1 ? " and " : ", ")}<Link href={`/locations/${a.slug}`}>{a.name === "Cape Town City Bowl" ? "the City Bowl" : a.name}</Link></span>)}.</p></>} />;
 }

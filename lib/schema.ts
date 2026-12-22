@@ -1,4 +1,4 @@
-import { businessAddress, defaultDescription, legalName, primaryBusinessPhone, siteName, siteOrigin } from "./site";
+import { businessAddress, defaultDescription, legalName, mapUrl, primaryBusinessPhone, siteName, siteOrigin, slogan } from "./site";
 import type { Faq, Service } from "./services";
 import { pageUrl } from "./seo";
 
@@ -12,7 +12,7 @@ export const siteSchema = {
     {
       "@type": "GeneralContractor", ...organisation, name: siteName, alternateName: legalName, url: siteOrigin,
       description: defaultDescription, logo: `${siteOrigin}/brand/teamedlick-logo.png`, image: `${siteOrigin}/brand/og-image.jpg`,
-      telephone: primaryBusinessPhone, address: { "@type": "PostalAddress", streetAddress, addressLocality, addressRegion, postalCode, addressCountry },
+      slogan, hasMap: mapUrl, telephone: primaryBusinessPhone, address: { "@type": "PostalAddress", streetAddress, addressLocality, addressRegion, postalCode, addressCountry },
       areaServed: { "@type": "City", name: "Cape Town" },
     },
     { "@type": "WebSite", "@id": `${siteOrigin}/#website`, url: siteOrigin, name: siteName, inLanguage: "en-ZA", publisher: organisation },

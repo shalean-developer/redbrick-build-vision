@@ -6,6 +6,7 @@ import { QuoteBand } from "@/components/QuoteBand";
 import { serviceImage } from "@/lib/projects";
 import { getService, generalFaqs, process } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
+import { reviewsUrl, writeReviewUrl } from "@/lib/site";
 import { getProjects, getTestimonials } from "@/lib/server/content";
 
 export const revalidate = 3600;
@@ -57,7 +58,7 @@ export default function HomePage() {
           <dl className="facts">
             <div><dt>Based in</dt><dd>17 Postma Street, Bellville</dd></div>
             <div><dt>We work for</dt><dd>Homeowners, landlords and businesses</dd></div>
-            <div><dt>Areas</dt><dd>Cape Town and surrounding suburbs</dd></div>
+            <div><dt>Areas</dt><dd><Link href="/locations">Cape Town and surrounding suburbs</Link></dd></div>
             <div><dt>Quotes</dt><dd>Written, with assumptions and exclusions listed</dd></div>
           </dl>
         </div>
@@ -100,6 +101,16 @@ export default function HomePage() {
       )}
 
       <section className="band">
+        <div className="wrap split">
+          <div><h2>Read our reviews on Google</h2></div>
+          <div className="flow">
+            <p className="lead">Our clients leave their reviews on our Google Business Profile, where you can read them in full.</p>
+            <div className="btns"><a className="btn" href={reviewsUrl} target="_blank" rel="noopener noreferrer">Read our Google reviews</a><a className="btn line" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Leave a review</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band stone">
         <div className="wrap split r start">
           <div className="flow"><h2>Before you ask for a quote</h2><p><Link href="/faq">See all questions</Link></p></div>
           <Faqs items={generalFaqs.slice(0, 5)} />

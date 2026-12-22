@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 import { getProjects } from "@/lib/server/content";
+import { areas } from "@/lib/locations";
 import { services } from "@/lib/services";
 import { pageUrl } from "@/lib/seo";
 
@@ -9,8 +10,8 @@ export const revalidate = 3600;
 const updated = "2026-12-22";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/services", "/projects", "/about", "/contact", "/faq", "/blog", "/careers", "/locations", "/locations/cape-town", "/locations/bellville",
+  const paths = ["/", "/services", "/projects", "/about", "/contact", "/faq", "/blog", "/careers", "/locations", "/locations/cape-town",
     "/partners/shalean-cleaning-services", "/privacy-policy", "/terms-conditions",
-    ...services.map((s) => `/services/${s.slug}`), ...getProjects().map((p) => `/projects/${p.slug}`)];
+    ...areas.map((a) => `/locations/${a.slug}`), ...services.map((s) => `/services/${s.slug}`), ...getProjects().map((p) => `/projects/${p.slug}`)];
   return [...paths.map((p) => ({ url: pageUrl(p), lastModified: updated })), ...blogPosts.map((p) => ({ url: pageUrl(`/blog/${p.slug}`) }))];
 }

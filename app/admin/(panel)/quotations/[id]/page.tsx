@@ -6,7 +6,7 @@ import { day, quoteStatuses, type EnquiryRow, type QuotationRow } from "@/lib/ad
 import { formatItems, lineTotal, quoteTotal, rand, type QuoteItem } from "@/lib/money";
 import { requireUser } from "@/lib/server/auth";
 import { one } from "@/lib/server/db";
-import { businessAddress, legalName, primaryPhoneDisplay, siteName } from "@/lib/site";
+import { businessAddress, legalName, primaryPhoneDisplay, siteName, vatNote } from "@/lib/site";
 import { emailQuotation, saveQuotation, setQuoteStatus } from "../../../actions";
 
 export const metadata = { title: "Quotation" };
@@ -27,7 +27,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ id: 
           <div><table className="table quote-lines"><thead><tr><th>Description</th><th className="num">Qty</th><th className="num">Unit price</th><th className="num">Amount</th></tr></thead><tbody>
             {items.map((i, n) => <tr key={n}><td>{i.description}</td><td className="num">{i.quantity}</td><td className="num">{rand(i.price)}</td><td className="num">{rand(lineTotal(i))}</td></tr>)}
             <tr><th colSpan={3}>Total</th><th className="num">{rand(quoteTotal(items))}</th></tr>
-          </tbody></table></div>
+          </tbody></table><p className="muted">{vatNote}</p></div>
           {q.notes && <div><h3>Assumptions and exclusions</h3><p className="pre">{q.notes}</p></div>}
         </article>
         <div className="no-print">
@@ -41,7 +41,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ id: 
             <div className="field"><label htmlFor="notes">Assumptions and exclusions</label><textarea id="notes" name="notes" defaultValue={q.notes} /></div>
             <div className="field"><label htmlFor="valid_until">Valid until</label><input id="valid_until" name="valid_until" type="date" defaultValue={q.valid_until} /></div>
           </ActionForm>}
-          <p className="muted">VAT is not calculated. If the business is VAT-registered, ask for a VAT line before using this for tax purposes.</p>
+          <p className="muted">Quotations say that Team Edlick is not VAT-registered. If that changes, a VAT line must be added before you send another one.</p>
         </div>
       </div>
     </>

@@ -2,7 +2,8 @@
 
 ## Status
 
-- **Staging:** static preview at `https://www.dev.faraios.com/b/team-edlick/`.
+- **Staging:** built files are on `deploy/plesk-public` (`64021e9`). Plesk does not fetch that branch by itself: on 22 December 2026 `https://www.dev.faraios.com/b/team-edlick/` still showed an older design. Pull the branch in Plesk to finish.
+- **GitHub Actions:** no job has run. GitHub refused to start them because the account is locked over a billing issue. The results below come from running the same steps by hand.
 - **Production:** not deployed. `teamedlick.co.za` expired on 24 October 2026 and does not resolve. The owner must renew or restore it with Absolute Hosting first.
 
 ## Changed
@@ -11,6 +12,19 @@
 - New: FAQ page, a page per project, project filter, quote form with location, budget and file upload.
 - New staff dashboard: overview and 30-day report, enquiries, customers, quotations (print or email), projects with photos, testimonials, staff accounts, activity log.
 - Phone numbers, address, page addresses and guides are unchanged.
+
+## Owner's decisions, 22 December 2026
+
+- **Brand:** Team Edlick. New logo, redrawn as a vector from the picture supplied. The site's red now matches it. The header leaves out the slogan because it is unreadable at that size.
+- **Jobs:** the three adverts are confirmed open and shown. Remove them from `lib/careers.ts` when filled.
+- **VAT:** not registered. Quotations, quotation emails and the terms say so.
+- **Reviews:** only on Google, so the site links there. Ratings and quotes are not copied, because they go out of date.
+- **Areas:** 25 area pages, up from 1, in `lib/locations.ts`, plus the Cape Town page. Each covers local ground, weather, housing and rules. None claims finished work in that area. Old addresses are unchanged.
+- **Terms rewritten**, not reviewed by a lawyer:
+  - "maintains appropriate insurance coverage" removed, because nobody has confirmed it. Clients are told to ask for current details.
+  - The three-month cover on parts and labour for repairs is stated (Consumer Protection Act, section 57).
+  - The liability limit now applies only as far as the law allows.
+  - New terms no longer apply to jobs already accepted, and prices change only with written agreement.
 
 ## Database
 
@@ -35,9 +49,11 @@ Run on 22 December 2026 after a clean `npm ci`.
 | Unit and integration tests | 23 of 23 |
 | Browser tests against the production build | 11 of 11 |
 | Every public page at 7 widths, 320 to 1920 px | No sideways scrolling, broken links, broken images or console errors |
-| Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 15 public and 7 dashboard pages, phone and desktop |
+| Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 16 public and 7 dashboard pages, phone and desktop |
 | `server.cjs`, admin creation, backup, rollback, restore | Pass |
 
 Not tested: real email delivery (no Resend key), the full site on Plesk, Safari and Firefox, physical phones, and page speed on the real host.
+
+Do not host the full site on Vercel or similar serverless hosting: it has no permanent disk, so enquiries, uploads and accounts would not be kept.
 
 Rollback and backup steps: [plesk-deployment.md](plesk-deployment.md).
