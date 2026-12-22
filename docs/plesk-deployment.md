@@ -16,6 +16,8 @@ On 22 December 2026 `teamedlick.co.za` was registered, resolving and served over
    - `DATA_DIR`: a private folder outside `/teamedlick-app` and every document root, for example `/var/www/vhosts/teamedlick.co.za/teamedlick-data`. Use the full path.
    - `RESEND_API_KEY` and `CONTACT_FROM` (an address on a domain verified in Resend). Without them enquiries are saved but nobody is emailed.
    - `CONTACT_TO`, or set the address in the dashboard.
+On this server **Deploy now** also installs, builds and restarts by itself (about a minute), so steps 4 and 6 are only needed if that fails. Keep folders in `public` from sharing a name with a page: LiteSpeed adds a slash to them.
+
 4. Click **NPM install**. Then **Run script**: `build`. It creates the database. The build does not need the development packages.
 5. **Run script**: `admin:create -- you@example.com Your Name`. It shows a temporary password once. Change it under Settings.
 6. **Restart App**.
@@ -25,11 +27,16 @@ Expect a few minutes of errors between steps 1 and 6. The proxy must send `X-Rea
 
 ## Backups
 
+A Plesk scheduled task runs `scripts/db.mjs nightly` at 02:00 with `DATA_DIR` set. It writes `DATA_DIR/backups/nightly-<date>/` with a checked copy of the database and the uploads, and keeps the newest 14. Uploads are linked, not copied, so they take no extra space.
+
+These backups are on the same server. Download one regularly: File Manager, `teamedlick-data/backups`, select a folder, Archive, then download. Someone who asks to be deleted disappears from the backups after 14 days. Delete downloaded copies too.
+
 ```sh
-npm run db -- backup            # writes a checked copy to DATA_DIR/backups
+npm run db -- nightly           # the same backup by hand
+npm run db -- backup            # database only, kept until you delete it
 ```
 
-This copies the database only. Also copy `DATA_DIR/uploads`. Schedule both daily in Plesk and keep copies on another machine. The privacy policy promises deletion on request, so do not keep backups forever.
+**Restore:** stop the app. Rename `site.db`, `site.db-wal`, `site.db-shm` and `uploads` in `teamedlick-data`. Copy `site.db` and `uploads` from the backup folder in their place. Start the app.
 
 ## Rollback
 

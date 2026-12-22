@@ -1,4 +1,5 @@
-import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -109,4 +110,31 @@ describe("contact endpoint", () => {
     const broken = vi.spyOn(db(), "exec").mockImplementation(() => { throw new Error("disk full"); });
     try { expect((await send()).status).toBe(503); } finally { broken.mockRestore(); quiet.mockRestore(); }
   });
+});
+
+test("the nightly backup can be restored, keeps deleted files and removes only its own old folders", () => {
+  const data = mkdtempSync(path.join(tmpdir(), "nightly-")), backups = path.join(data, "backups");
+  const run = (...args: string[]) => execFileSync(process.execPath, ["scripts/db.mjs", ...args], { env: { ...process.env, DATA_DIR: data }, stdio: "pipe" }).toString();
+  try {
+    expect(() => run("nightly")).toThrow();
+    run("migrate");
+    const live = new DatabaseSync(path.join(data, "site.db"));
+    live.exec("INSERT INTO settings VALUES ('k', 'before')");
+    mkdirSync(path.join(data, "uploads"));
+    writeFileSync(path.join(data, "uploads", "a.png"), "picture");
+    for (let d = 1; d <= 20; d++) mkdirSync(path.join(backups, `nightly-2026-01-${String(d).padStart(2, "0")}`), { recursive: true });
+    writeFileSync(path.join(backups, "site-manual.db"), "keep me");
+    expect(run("nightly")).toContain("1 uploaded file(s), 7 old backup(s) removed");
+    expect(run("nightly")).toContain("0 old backup(s) removed");
+    live.exec("UPDATE settings SET value = 'after'");
+    rmSync(path.join(data, "uploads", "a.png"));
+    const names = readdirSync(backups);
+    expect(names.filter((n) => n.startsWith("nightly-"))).toHaveLength(14);
+    expect(names).toContain("site-manual.db");
+    expect(names.some((n) => n.endsWith(".part"))).toBe(false);
+    const today = path.join(backups, `nightly-${new Date().toISOString().slice(0, 10)}`);
+    expect(readFileSync(path.join(today, "uploads", "a.png"), "utf8")).toBe("picture");
+    expect(new DatabaseSync(path.join(today, "site.db")).prepare("SELECT value FROM settings").get()).toEqual({ value: "before" });
+    expect(existsSync(path.join(today, "site.db-wal"))).toBe(false);
+  } finally { rmSync(data, { recursive: true, force: true }); }
 });
