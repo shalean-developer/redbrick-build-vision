@@ -62,7 +62,7 @@ test("every page works: links, titles, headings, images, widths and console", as
     for (const link of info.links) { const u = new URL(link); if (u.host === new URL(page.url()).host) queue.push(u.pathname); }
   }
   expect(problems).toEqual([]);
-  expect(seen.size).toBeGreaterThan(38);
+  expect(seen.size).toBeGreaterThan(62);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>https:\/\/teamedlick\.co\.za(.*?)<\/loc>/g)].map((m) => m[1] || "/");
   expect(listed.sort()).toEqual([...seen].sort());
@@ -161,6 +161,7 @@ test("customer journey: browse, request a quote, staff follow up, customer is an
   await staff.getByRole("button", { name: "Email to customer@example.test" }).click();
   await expect(staff.getByText("Sent to customer@example.test.")).toBeVisible();
   expect(mail.at(-1)!.text).toContain("Total: R11 420.00");
+  expect(mail.at(-1)!.text).toContain("not registered for VAT");
   await staff.getByRole("link", { name: reference }).click();
   await expect(staff.locator(".ahead .tag")).toHaveText("Quoted");
   await staff.close();
@@ -259,7 +260,7 @@ test("accessibility: no detectable WCAG A or AA problems, on the site or in the 
     for (const v of violations) found.push(`${url} ${page.viewportSize()!.width}: ${v.id} ${v.nodes.slice(0, 3).map((n) => n.target).join(" | ")}`);
     if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) found.push(`${url}: wider than the screen`);
   };
-  const site = ["/", "/services", "/services/tiling", "/projects", "/projects/paved-courtyard", "/about", "/contact", "/faq", "/blog", "/blog/painting-cost-cape-town", "/locations", "/locations/bellville", "/careers", "/privacy-policy", "/admin/login"];
+  const site = ["/", "/services", "/services/tiling", "/projects", "/projects/paved-courtyard", "/about", "/contact", "/faq", "/blog", "/blog/painting-cost-cape-town", "/locations", "/locations/bellville", "/locations/sea-point", "/careers", "/privacy-policy", "/admin/login"];
   for (const width of [390, 1280]) { await page.setViewportSize({ width, height: 800 }); for (const url of site) await check(url); }
   await signIn(page, "admin");
   for (const width of [390, 1280]) {

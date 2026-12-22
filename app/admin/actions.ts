@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { quoteStatuses, statuses, type EnquiryRow, type QuotationRow } from "@/lib/admin";
 import { parseItems, quoteTotal, lineTotal, rand, type QuoteItem } from "@/lib/money";
 import { getService } from "@/lib/services";
-import { siteName } from "@/lib/site";
+import { siteName, vatNote } from "@/lib/site";
 import { endSessions, login, logout, requireUser } from "@/lib/server/auth";
 import { all, audit, now, one, run, transaction } from "@/lib/server/db";
 import { sendEmail, signature } from "@/lib/server/email";
@@ -104,7 +104,7 @@ export async function emailQuotation(_: State, f: FormData): Promise<State> {
   if (!q || !e) return { error: "This quotation no longer exists." };
   const items = JSON.parse(q.items) as QuoteItem[];
   const body = [`Hello ${e.name},`, "", `Here is quotation ${q.number} from ${siteName} for ${q.title}.`, "",
-    ...items.map((i) => `- ${i.description}: ${i.quantity} x ${rand(i.price)} = ${rand(lineTotal(i))}`), "", `Total: ${rand(quoteTotal(items))}`,
+    ...items.map((i) => `- ${i.description}: ${i.quantity} x ${rand(i.price)} = ${rand(lineTotal(i))}`), "", `Total: ${rand(quoteTotal(items))}`, vatNote,
     ...(q.valid_until ? [`Valid until: ${q.valid_until}`] : []), ...(q.notes ? ["", q.notes] : []), "", "Reply to this email or call us if you have questions or would like to go ahead.", "", signature].join("\n");
   if (!(await sendEmail(e.email, `Quotation ${q.number}: ${q.title}`, body, user.email))) return { error: "The email was not sent. Check the email settings, or print the quotation and send it yourself." };
   applyQuoteStatus(q.id, "sent");
