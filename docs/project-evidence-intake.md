@@ -6,12 +6,12 @@ This register supports future count-based claims such as **"100+ completed proje
 
 Upload project photos under:
 
-`public/projects/evidence/<project-id>/`
+`your own records folder, named by project (never `public`)`
 
 Example:
 
-`public/projects/evidence/te-2026-001/before-01.jpg`
-`public/projects/evidence/te-2026-001/after-01.jpg`
+`te-2026-001/before-01.jpg`
+`te-2026-001/after-01.jpg`
 
 The upload itself can be done later. The SEO code is now prepared for those paths through the Projects page of the dashboard.
 
