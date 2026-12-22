@@ -7,32 +7,44 @@ import { QuoteBand } from "./QuoteBand";
 import { serviceImage } from "@/lib/projects";
 import { pageUrl } from "@/lib/seo";
 import { getProjects } from "@/lib/server/content";
-import { services } from "@/lib/services";
+import { getService, services } from "@/lib/services";
 import { siteOrigin } from "@/lib/site";
 
 type Props = {
-  name: string; path: string; lead: string; intro: string; localTitle: string; local: string; factors: string[];
-  sendTitle: string; send: string[]; suburbs?: string[];
+  name: string; path: string; heading: string; lead: string; photo: string; localTitle: string; local: string; factors: string[];
+  jobs?: { service: string; why: string }[]; nearby: React.ReactNode;
 };
 
-export function LocationPage({ name, path, lead, intro, localTitle, local, factors, sendTitle, send, suburbs }: Props) {
-  const projects = getProjects().slice(0, 3);
+/** Shared layout for the Cape Town page and every area page. */
+export function LocationPage({ name, path, heading, lead, photo, localTitle, local, factors, jobs, nearby }: Props) {
+  const place = name.startsWith("Cape Town") ? `${name}, Western Cape` : `${name}, Cape Town, Western Cape`;
+  const all = getProjects();
+  // Work for the services this page is about comes first.
+  const wanted = jobs?.map((j) => j.service) ?? [];
+  const projects = [...wanted.flatMap((s) => all.filter((p) => p.service === s).slice(0, 1)), ...all].filter((p, i, list) => list.indexOf(p) === i).slice(0, 3);
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Construction services in ${name}`, serviceType: services.map((s) => s.name), url: pageUrl(path), provider: { "@id": `${siteOrigin}/#organization` }, areaServed: { "@type": "Place", name: name === "Cape Town" ? "Cape Town, Western Cape" : `${name}, Cape Town, Western Cape` } }} />
-      <PageHead title={`Construction services in ${name}`} lead={lead} image={serviceImage(name === "Bellville" ? "paving" : "painting")} trail={[{ name: "Areas", path: "/locations" }, { name, path }]}>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Construction services in ${name}`, serviceType: services.map((s) => s.name), url: pageUrl(path), provider: { "@id": `${siteOrigin}/#organization` }, areaServed: { "@type": "Place", name: place } }} />
+      <PageHead title={heading} lead={lead} image={serviceImage(photo)} trail={[{ name: "Areas", path: "/locations" }, { name, path }]}>
         <div className="btns"><Link className="btn" href="/contact#quote">Request a quote</Link></div>
       </PageHead>
       <section className="band"><div className="wrap split start">
-        <div className="flow"><h2>What we do here</h2><p>{intro}</p>{suburbs && <p className="muted">We quote in areas such as {suburbs.slice(0, -1).join(", ")} and {suburbs.at(-1)}.</p>}</div>
-        <div className="links">{services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}<ArrowRight className="icon" aria-hidden /></Link>)}</div>
+        <div className="flow"><h2>{localTitle}</h2><p>{local}</p></div>
+        <div className="flow"><h2>What we check before pricing</h2><ul className="ticks">{factors.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div></section>
       <section className="band stone"><div className="wrap split start">
-        <div className="flow"><h2>{localTitle}</h2><p>{local}</p><ul className="ticks">{factors.map((x) => <li key={x}>{x}</li>)}</ul></div>
-        <div className="flow"><h2>{sendTitle}</h2><ul className="ticks">{send.map((x) => <li key={x}>{x}</li>)}</ul><p><Link href="/contact#quote">Open the quote form</Link></p></div>
+        <div className="flow">
+          <h2>{jobs ? `Services that suit ${name}` : "What we do"}</h2>
+          {nearby}
+        </div>
+        <div className="links jobs">
+          {jobs ? jobs.map((j) => <Link key={j.service} href={`/services/${j.service}`}><span>{getService(j.service)!.name}<small className="muted" style={{ display: "block", fontWeight: 400 }}>{j.why}</small></span><ArrowRight className="icon" aria-hidden /></Link>)
+            : services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}<ArrowRight className="icon" aria-hidden /></Link>)}
+          {jobs && <Link href="/services">All eight services<ArrowRight className="icon" aria-hidden /></Link>}
+        </div>
       </div></section>
       <section className="band"><div className="wrap">
-        <div className="head"><h2>Our work</h2><p className="lead">These photos come from the wider Cape Town area{name === "Bellville" ? ", not specifically from Bellville" : ""}.</p></div>
+        <div className="head"><h2>Our work</h2><p className="lead">These photos come from the wider Cape Town area{name === "Cape Town" ? "" : `, not specifically from ${name}`}.</p></div>
         <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
       </div></section>
       <QuoteBand title={`Planning building work in ${name}?`} about={`a project in ${name}`} />
