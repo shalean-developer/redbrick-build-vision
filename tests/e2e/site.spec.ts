@@ -77,6 +77,14 @@ test("old addresses redirect once, and security headers are set", async ({ reque
     const r = await request.get(from, { maxRedirects: 0 });
     expect([r.status(), r.headers().location]).toEqual([308, to]);
   }
+  // LiteSpeed adds a slash to /projects. The app must not take it away again.
+  const slash = await request.get("/projects/", { maxRedirects: 0 });
+  expect(slash.status()).toBe(200);
+  expect(await slash.text()).toContain('rel="canonical" href="https://teamedlick.co.za/projects"');
+  for (const [from, to] of [["/about/", "/about"], ["/projects/paved-courtyard/", "/projects/paved-courtyard"], ["/services/tiling/", "/services/tiling"]]) {
+    const r = await request.get(from, { maxRedirects: 0 });
+    expect([r.status(), r.headers().location]).toEqual([308, to]);
+  }
   const headers = (await request.get("/")).headers();
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(headers["x-content-type-options"]).toBe("nosniff");

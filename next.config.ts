@@ -17,6 +17,9 @@ const nextConfig: NextConfig = preview
   : {
       reactStrictMode: true, typescript,
       poweredByHeader: false,
+      // The web server used to have a real folder called "projects" and still adds a slash to /projects.
+      // If the app removed that slash the two would redirect for ever, so /projects/ is answered as it is. The rule below handles all other pages.
+      skipTrailingSlashRedirect: true,
       // Shared Plesk hosting refuses to start many build workers.
       experimental: { cpus: 2, serverActions: { bodySizeLimit: "45mb" } },
       images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/_next/static/media/**" }, { pathname: "/brand/**" }] },
@@ -25,6 +28,7 @@ const nextConfig: NextConfig = preview
       async redirects() {
         return [
           { source: "/:path*", has: [{ type: "host", value: "www.teamedlick.co.za" }], destination: "https://teamedlick.co.za/:path*", permanent: true },
+          { source: "/:path((?!projects/?$).+)/", destination: "/:path", permanent: true },
           { source: "/privacy", destination: "/privacy-policy", permanent: true },
           { source: "/terms", destination: "/terms-conditions", permanent: true },
           { source: "/quote", destination: "/contact", permanent: true },
