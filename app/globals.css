@@ -3,9 +3,9 @@
   color-scheme: light;
   --navy: #17222d;
   --navy-2: #22313f;
-  --brick: #b4321f;
-  --brick-dark: #8f2516;
-  --clay: #f0a48f;
+  --brick: #c4121a;
+  --brick-dark: #930d13;
+  --clay: #f5a3a0;
   --paper: #fbf9f5;
   --stone: #ece7dd;
   --line: #d6cfc2;
@@ -72,7 +72,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); padding-inline: var(--gutter); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
 .brand { display: block; flex: none; }
-.brand img { width: 118px; height: auto; }
+.brand img { width: 166px; height: auto; }
 .nav > ul { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 26px); }
 .nav a:not(.btn), .nav .drop { display: flex; align-items: center; gap: 6px; min-height: 44px; border: 0; background: none; padding: 0; color: var(--ink); font-weight: 550; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .nav a:not(.btn):hover, .nav .drop:hover { color: var(--brick); }
@@ -96,7 +96,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .nav .sub { position: static; border: 0; border-left: 3px solid var(--brick); box-shadow: none; padding: 0 0 0 16px; margin-bottom: 12px; }
   .nav .sub a { min-height: 46px; font-size: 1.0625rem; }
 }
-@media (max-width: 480px) { .calls .tel span { display: none; } .calls .tel { width: 46px; height: 46px; justify-content: center; border: 2px solid var(--line); border-radius: var(--radius); } .brand img { width: 100px; } }
+@media (max-width: 370px) { .brand img { width: 108px !important; } }
+@media (max-width: 480px) { .calls .tel span { display: none; } .calls .tel { width: 46px; height: 46px; justify-content: center; border: 2px solid var(--line); border-radius: var(--radius); } .brand img { width: 138px; } }
 .quick { display: none; }
 @media (max-width: 700px) {
   .quick { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
@@ -183,6 +184,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .links { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 550; text-decoration: none; }
 .links a:hover { color: var(--brick); }
+.areas { display: grid; gap: 34px 48px; }
+.areas h2 { font-size: 1.5rem; margin-bottom: 12px; }
+.areas small { display: block; font-size: .95rem; font-weight: 400; color: var(--muted); }
+.jobs a { font-weight: 650; }
 .dark .links, .dark .links a { border-color: #40505f; }
 .note { background: #fff; border: 1px solid var(--line); padding: clamp(20px, 2.6vw, 32px); }
 
@@ -233,8 +238,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer { background: #0e161d; color: #c9d2da; padding: clamp(44px, 5vw, 76px) var(--gutter) 40px; }
 .footer .cols { display: grid; gap: 34px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .footer .cols > :first-child { grid-column: 1 / -1; }
-.footer .plate { display: inline-block; background: #fff; padding: 10px 14px; margin-bottom: 18px; }
-.footer .plate img { width: 124px; height: auto; }
+.footer .plate { display: inline-block; background: #fff; padding: 14px 16px; margin-bottom: 18px; }
+.footer .plate img { width: 190px; height: auto; }
 .footer h2 { font-size: 1.125rem; color: #fff; margin-bottom: 8px; }
 .footer a { display: inline-flex; min-height: 38px; align-items: center; color: #c9d2da; text-decoration: none; }
 .footer a:hover { color: #fff; text-decoration: underline; }
@@ -251,6 +256,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .row .pic { grid-row: 1 / span 2; }
   .row .words { grid-column: 2; }
   .row .icon { grid-column: 3; grid-row: 1; color: var(--brick); }
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .links.two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
 }
 @media (max-width: 759px) { .row .icon { display: none; } .row .pic { margin-bottom: 8px; } }

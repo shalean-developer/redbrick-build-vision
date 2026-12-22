@@ -4,7 +4,7 @@ import { defaultDescription, publicPath, siteName, siteOrigin } from "@/lib/site
 export const dynamic = "force-static";
 /**
  * Web app manifest at /manifest.webmanifest
- * Icons: /icon-192.png and /icon-512.png in /public (copies of app/icon + apple-icon).
+ * Icons are made from the roof mark of the logo. The maskable one has extra space so phones can crop it to a circle.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -33,7 +33,7 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: "any",
       },
       {
-        src: publicPath("/icon-512.png"),
+        src: publicPath("/icon-maskable-512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

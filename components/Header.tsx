@@ -40,8 +40,8 @@ export function Header() {
     <header className="top" ref={bar}>
       <div className="wrap">
         <Link className="brand" href="/" onClick={close}>
-          {/* The approved logo artwork, cropped */}
-          <img src={publicPath("/brand/teamedlick-wordmark.png")} width={354} height={176} alt={`${siteName}, home`} />
+          {/* The slogan is left out here because it is too small to read at this size. The footer has the full logo. */}
+          <img src={publicPath("/brand/teamedlick-logo-short.svg")} width={1704} height={597} alt={`${siteName}, home`} />
         </Link>
         <nav className={`nav${open ? " on" : ""}`} id="nav" aria-label="Main">
           <ul>
