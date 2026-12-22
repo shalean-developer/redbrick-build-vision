@@ -2,7 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { Crumbs } from "@/components/PageHead";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { pageMetadata } from "@/lib/seo";
-import { businessAddress, isPreview, mapUrl, primaryBusinessPhone, primaryPhoneDisplay, secondaryBusinessPhone, secondaryPhoneDisplay, whatsappUrl } from "@/lib/site";
+import { businessAddress, isPreview, mapUrl, openingHours, primaryBusinessPhone, primaryPhoneDisplay, secondaryBusinessPhone, secondaryPhoneDisplay, whatsappUrl } from "@/lib/site";
 
 export const metadata = pageMetadata("/contact", "Request a Building Quote in Cape Town | Contact Team Edlick",
   "Request a quote from Team Edlick Construction. Send your location, photos and project details, or call 068 594 3091. 17 Postma St, Bellville, Cape Town.");
@@ -22,6 +22,7 @@ export default function ContactPage() {
           </div>
           <dl className="facts">
             <div><dt>Office</dt><dd>{businessAddress.displayLines.map((l) => <div key={l}>{l}</div>)}<a href={mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></dd></div>
+            <div><dt>Hours</dt><dd>{openingHours.map((h) => <div key={h.label}>{h.label}: {h.text}</div>)}</dd></div>
             <div><dt>Second contact</dt><dd>Bishop, <a href={`tel:${secondaryBusinessPhone}`}>{secondaryPhoneDisplay}</a></dd></div>
           </dl>
           <h2 style={{ fontSize: "1.4rem" }}>What happens next</h2>

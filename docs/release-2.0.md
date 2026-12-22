@@ -26,6 +26,21 @@
   - The liability limit now applies only as far as the law allows.
   - New terms no longer apply to jobs already accepted, and prices change only with written agreement.
 
+## Design and SEO audit, 22 December 2026 (evening)
+
+| Found | Fixed |
+| --- | --- |
+| Projects page jumped while loading (layout shift 0.196) because the font arrived late | Font is loaded early with a size-matched fallback |
+| Nine guides were full of trade jargon, had no dates or photos, and some titles were 80 characters | Rewritten in plain words with a short answer, photo and dates. Addresses and price ranges unchanged |
+| `/services`, `/locations/cape-town` and `/services/construction` used the same heading | Each has its own |
+| "Renovations Services", thin project descriptions | Corrected and extended |
+| Every page shared one picture on WhatsApp and Facebook | 10 job photos, matched to the service or project |
+| Service pages did not link to area pages | Each lists the areas where that service matters most |
+| No opening hours, map position, `favicon.ico` or proper Apple icon | Added. Hours and position come from the Google Business Profile |
+| Phone: address and hours wrapped badly, pale strip under the footer, long breadcrumbs took two lines | Fixed |
+
+Tests now fail if a title is over 65 characters, a description is outside 100 to 175, a heading repeats, a sharing image is missing, or a guide has a broken link.
+
 ## Database
 
 The site had no database. Migration 1 (`initial`) creates it. It was tested up, down to empty and up again, and a deliberately failing migration left nothing behind. No existing data was touched, because there was none.
@@ -46,7 +61,7 @@ Run on 22 December 2026 after a clean `npm ci`.
 | --- | --- |
 | `npm audit` | 0 vulnerabilities |
 | Lint, type check | Pass |
-| Unit and integration tests | 23 of 23 |
+| Unit and integration tests | 24 of 24 |
 | Browser tests against the production build | 11 of 11 |
 | Every public page at 7 widths, 320 to 1920 px | No sideways scrolling, broken links, broken images or console errors |
 | Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 16 public and 7 dashboard pages, phone and desktop |

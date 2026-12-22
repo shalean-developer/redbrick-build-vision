@@ -14,6 +14,13 @@ export const businessAddress = {
   addressCountry: "ZA",
   displayLines: ["17 Postma St", "Bellville, Cape Town, 7530", "Western Cape, South Africa"],
 } as const;
+/** From the Google Business Profile, December 2026. Change both together. */
+export const openingHours = [
+  { label: "Mon to Thu", text: "8:00 to 17:00", days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "17:00" },
+  { label: "Friday", text: "8:00 to 18:00", days: ["Friday"], opens: "08:00", closes: "18:00" },
+  { label: "Saturday", text: "8:00 to 17:00", days: ["Saturday"], opens: "08:00", closes: "17:00" },
+  { label: "Sunday", text: "Closed", days: [], opens: "", closes: "" },
+];
 const placeId = "ChIJO_q6gexRzB0RlEkX2J1moA8";
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=Team%20Edlick%20PVT%20Ltd%2C%2017%20Postma%20St%2C%20Bellville&query_place_id=${placeId}`;
 /** Reviews live on Google. Link to them rather than copying ratings or quotes, which go out of date. */

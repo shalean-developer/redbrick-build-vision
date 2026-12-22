@@ -62,3 +62,13 @@ test("claims without evidence do not return to the public site", () => {
   const files = ["app/(site)", "components", "lib"].flatMap((d) => readdirSync(d, { recursive: true }).map((f) => `${d}/${f}`)).filter((f) => /\.tsx?$/.test(f) && existsSync(f));
   for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(/24 hours|one business day|certified professionals|James M|maintains appropriate insurance|Dock Road|100\+/i);
 });
+
+test("guides are plain, and every link in them goes to a real page", () => {
+  const pages = new Set([...services.map((s) => `/services/${s.slug}`), ...areas.map((a) => `/locations/${a.slug}`), ...blogPosts.map((p) => `/blog/${p.slug}`), "/partners/shalean-cleaning-services"]);
+  for (const post of blogPosts) {
+    const text = JSON.stringify(post);
+    for (const [, path] of text.matchAll(/\]\(([^)]+)\)/g)) expect(pages.has(path), `${post.slug} links to ${path}`).toBe(true);
+    expect(text, post.slug).not.toMatch(/substrate|MEP|hold-point|programme-|sanware|callbacks/i);
+    expect(getService(post.service), post.slug).toBeTruthy();
+  }
+});

@@ -2,6 +2,8 @@ export type Faq = { question: string; answer: string };
 export type Service = {
   slug: string;
   name: string;
+  /** Used before "services", where the name itself does not read well. */
+  adjective?: string;
   /** One line for cards. */
   short: string;
   /** Opening paragraph and search description. */
@@ -39,6 +41,7 @@ export const services: Service[] = [
   {
     slug: "renovations",
     name: "Renovations",
+    adjective: "Renovation",
     short: "Kitchens, bathrooms and whole-home upgrades.",
     summary: "Kitchen, bathroom and whole-home renovations, planned so that strip-out, plumbing, waterproofing, tiling and painting happen in the right order.",
     benefits: [

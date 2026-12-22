@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LocationPage } from "@/components/LocationPage";
 import { areas, getArea } from "@/lib/locations";
+import { serviceShareImage } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ area: string }> };
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const a = getArea((await params).area);
   if (!a) return {};
   const title = a.slug === "bellville" ? "Construction Services Bellville | Team Edlick" : `Builders in ${a.name} | Team Edlick Construction`;
-  return pageMetadata(`/locations/${a.slug}`, title, a.description);
+  return pageMetadata(`/locations/${a.slug}`, title, a.description, { image: serviceShareImage(a.jobs[0].service) });
 }
 
 export default async function AreaPage({ params }: Props) {
