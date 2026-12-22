@@ -61,7 +61,7 @@ Run on 22 December 2026 after a clean `npm ci`.
 | --- | --- |
 | `npm audit` | 0 vulnerabilities |
 | Lint, type check | Pass |
-| Unit and integration tests | 25 of 25 |
+| Unit and integration tests | 26 of 26 |
 | Browser tests against the production build | 11 of 11 |
 | Every public page at 7 widths, 320 to 1920 px | No sideways scrolling, broken links, broken images or console errors |
 | Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 16 public and 7 dashboard pages, phone and desktop |
@@ -69,7 +69,7 @@ Run on 22 December 2026 after a clean `npm ci`.
 
 Checked on the live site on 22 December 2026: a quote request with a picture was saved, and the owner received both the notification and the customer receipt through Resend.
 
-Not tested: Safari and Firefox, physical phones, and page speed on the live server. Daily backups are not set up yet.
+Not tested: Safari and Firefox, physical phones, and page speed on the live server. 
 
 Do not host the full site on Vercel or similar serverless hosting: it has no permanent disk, so enquiries, uploads and accounts would not be kept.
 

@@ -27,11 +27,16 @@ Expect a few minutes of errors between steps 1 and 6. The proxy must send `X-Rea
 
 ## Backups
 
+A Plesk scheduled task runs `scripts/db.mjs nightly` at 02:00 with `DATA_DIR` set. It writes `DATA_DIR/backups/nightly-<date>/` with a checked copy of the database and the uploads, and keeps the newest 14. Uploads are linked, not copied, so they take no extra space.
+
+These backups are on the same server. Download one regularly: File Manager, `teamedlick-data/backups`, select a folder, Archive, then download. Someone who asks to be deleted disappears from the backups after 14 days. Delete downloaded copies too.
+
 ```sh
-npm run db -- backup            # writes a checked copy to DATA_DIR/backups
+npm run db -- nightly           # the same backup by hand
+npm run db -- backup            # database only, kept until you delete it
 ```
 
-This copies the database only. Also copy `DATA_DIR/uploads`. Schedule both daily in Plesk and keep copies on another machine. The privacy policy promises deletion on request, so do not keep backups forever.
+**Restore:** stop the app. Rename `site.db`, `site.db-wal`, `site.db-shm` and `uploads` in `teamedlick-data`. Copy `site.db` and `uploads` from the backup folder in their place. Start the app.
 
 ## Rollback
 

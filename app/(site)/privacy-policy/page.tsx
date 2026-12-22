@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <h2>Cookies</h2>
         <p>This website does not use advertising or analytics cookies. One cookie is set when staff sign in.</p>
         <h2>Your rights</h2>
-        <p>You may ask what information we hold about you, and ask us to correct or delete it. We delete information that we no longer need for the purposes above. If you are not satisfied with our answer, you can complain to the Information Regulator of South Africa.</p>
+        <p>You may ask what information we hold about you, and ask us to correct or delete it. We delete information that we no longer need for the purposes above. Copies in our nightly backups are removed after 14 days. If you are not satisfied with our answer, you can complain to the Information Regulator of South Africa.</p>
         <h2>Contact</h2>
         <p>{siteName}<br />{businessAddress.displayLines.map((l) => <span key={l}>{l}<br /></span>)}<a href={`tel:${primaryBusinessPhone}`}>{primaryPhoneDisplay}</a></p>
       </div></section>
