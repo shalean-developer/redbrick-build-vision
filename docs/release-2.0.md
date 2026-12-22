@@ -61,7 +61,7 @@ Run on 22 December 2026 after a clean `npm ci`.
 | --- | --- |
 | `npm audit` | 0 vulnerabilities |
 | Lint, type check | Pass |
-| Unit and integration tests | 24 of 24 |
+| Unit and integration tests | 25 of 25 |
 | Browser tests against the production build | 11 of 11 |
 | Every public page at 7 widths, 320 to 1920 px | No sideways scrolling, broken links, broken images or console errors |
 | Accessibility scan (axe, WCAG 2.2 A and AA) | No detectable problems on 16 public and 7 dashboard pages, phone and desktop |
