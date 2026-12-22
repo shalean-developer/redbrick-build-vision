@@ -1,46 +1,45 @@
-# Plesk deployment
+# Plesk deployment and rollback
 
-This is a Next.js application, including the `/api/contact` server route. Deploy
-as a Node.js application, not as static files. Existing redirects and headers are
-implemented by Next.js and do not depend on Vercel.
+## Staging
 
-## Application setup
+`https://www.dev.faraios.com/b/team-edlick/` is the static preview. Pushing to `deploy/plesk-static` runs `.github/workflows/plesk-preview.yml`, which builds it and commits the files to `deploy/plesk-public`. Then pull that branch in Plesk under Git; it does not update by itself.
 
-1. Preserve the existing Plesk files and record the current DNS records before
-   changing either. Deploy into a separate application directory.
-2. Connect this repository using HTTPS and select the tested migration revision.
-3. Enable Node.js for the subscription if it is not available on the domain.
-   Select Node.js 22 or 24 and production mode.
-4. Set application root to the repository checkout, document root to its `public`
-   directory, and startup file to `server.cjs`. Do not expose the repository root
-   as the public document root.
-5. Install dependencies with `npm ci --include=dev`, then run `npm run build`.
-   Build dependencies are required even when the runtime uses production mode.
-6. Set `RESEND_API_KEY` securely in Plesk's environment settings. Never commit it.
-   This is required for contact-form delivery; without it the endpoint returns 503.
-7. Restart the Node.js application and verify the homepage, service pages, images,
-   sitemap, robots.txt and canonical redirects against the Plesk origin.
+To undo a staging release, revert the last commit on `deploy/plesk-public`, push, and pull it in Plesk.
 
-## Domain cutover
+## Production
 
-The inspected Plesk domain was `teamedlick.co.za` (domain ID 742), server IP
-`104.238.222.122`. Verify these values again before cutover.
+On 22 December 2026 `teamedlick.co.za` was registered, resolving and served over HTTPS again, still with the design from before 2.0. The release is on `deploy/plesk-20261112`. The last version before it is `ce813d8`.
 
-Once the Plesk origin is qualified, change only the website DNS records for the
-apex and `www`; preserve mail and verification records. Remove or update any
-conflicting website AAAA records as appropriate. Issue and attach a trusted
-certificate covering both names, then verify public HTTPS and the `www` to apex
-redirect. Keep the Vercel deployment available during the rollback window.
+1. **Files:** Domains, teamedlick.co.za, Git. Pull and deploy `deploy/plesk-20261112` to `/teamedlick-app`.
+2. **Node.js:** version 22.13 or newer (24 was selected), production mode, document root `/teamedlick-app/public`, startup file `server.cjs`.
+3. **Environment variables**, before the first build:
+   - `DATA_DIR`: a private folder outside `/teamedlick-app` and every document root, for example `/var/www/vhosts/teamedlick.co.za/teamedlick-data`. Use the full path.
+   - `RESEND_API_KEY` and `CONTACT_FROM` (an address on a domain verified in Resend). Without them enquiries are saved but nobody is emailed.
+   - `CONTACT_TO`, or set the address in the dashboard.
+4. Click **NPM install**. Then **Run script**: `build`. It creates the database. The build does not need the development packages.
+5. **Run script**: `admin:create -- you@example.com Your Name`. It shows a temporary password once. Change it under Settings.
+6. **Restart App**.
+7. Check every page, `/sitemap.xml`, one test enquiry with a photo, the dashboard and the notification. Delete the test enquiry. Then submit the sitemap in Google Search Console.
 
-Rollback: restore the recorded website DNS values and previous Plesk settings.
-Do not delete Vercel or the previous Plesk files until the replacement is verified.
+Expect a few minutes of errors between steps 1 and 6. The proxy must send `X-Real-IP` or `X-Forwarded-For` and accept 45 MB requests.
 
-## Local verification
+## Backups
 
-`npm ci`, `npm run build`, then `PORT=3100 node server.cjs` runs the same startup
-entry point locally. Contact delivery testing sends real email and must use an
-explicitly authorized test submission.
+```sh
+npm run db -- backup            # writes a checked copy to DATA_DIR/backups
+```
 
+This copies the database only. Also copy `DATA_DIR/uploads`. Schedule both daily in Plesk and keep copies on another machine. The privacy policy promises deletion on request, so do not keep backups forever.
+
+## Rollback
+
+- **Code:** stop the app, check out the previous revision, `npm ci --include=dev && npm run build`, start. Versions before 2.0 do not use the database, so leave `DATA_DIR` alone.
+- **Data:** stop the app, move `site.db`, `site.db-wal` and `site.db-shm` aside, copy the backup in as `site.db`, start.
+- **Database version:** `npm run db -- rollback <version>` backs up first. Rolling back to 0 removes every table. The app migrates forward again when it starts, so change the code first.
+
+---
+
+The notes below were made in November 2026.
 ## Migration checkpoint — 12 November 2026
 
 - Existing Plesk Git repository points to `shalean-developer/faraios`, master,
