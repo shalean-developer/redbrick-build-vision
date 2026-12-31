@@ -113,7 +113,7 @@ test("phone menu opens, closes with Escape and navigates", async ({ page }) => {
 });
 
 test("the dashboard and private files are closed to visitors", async ({ request, page }) => {
-  for (const url of ["/admin", "/admin/enquiries", "/admin/enquiries/1", "/admin/enquiries/export", "/admin/customers", "/admin/quotations", "/admin/quotations/1", "/admin/projects", "/admin/testimonials", "/admin/settings", "/admin/files/x"]) {
+  for (const url of ["/admin", "/admin/enquiries", "/admin/enquiries/1", "/admin/enquiries/export", "/admin/customers", "/admin/quotations", "/admin/quotations/1", "/admin/projects", "/admin/testimonials", "/admin/posts", "/admin/posts/1", "/admin/settings", "/admin/files/x"]) {
     const r = await request.get(url, { maxRedirects: 0 });
     expect([url, r.status(), r.headers().location]).toEqual([url, 307, "/admin/login"]);
   }
@@ -234,6 +234,57 @@ test("testimonials need permission, and publishing shows them on the homepage", 
   await page.close();
 });
 
+test("Google posts: plan ideas, change one, copy it, record it and write another", async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] }), page = await context.newPage();
+  await signIn(page, "staff");
+  await page.getByRole("link", { name: "Google posts", exact: true }).click();
+  await expect(page.getByText("does not send anything to Google")).toBeVisible();
+  await page.getByRole("button", { name: "Plan the first 8, one a week" }).click();
+  await expect(page.locator("tbody tr")).toHaveCount(8);
+  await expect(page.getByRole("button", { name: /^Plan the first/ })).toHaveCount(0);
+  await page.getByRole("link", { name: "Why does paving sink?" }).click();
+  // The page with the plan has a text field of the same name.
+  await expect(page.getByRole("heading", { name: "Why does paving sink?" })).toBeVisible();
+  await page.getByLabel("Text of the post").fill("Call 068 594 3091 about paving.");
+  await page.getByRole("button", { name: "Save post" }).click();
+  await expect(page.locator("p[role=status]")).toContainText("Google may refuse");
+  await page.getByLabel("Text of the post").fill("Paving that sinks\n\nAsk us why.");
+  await page.getByRole("button", { name: "Save post" }).click();
+  await expect(page.getByRole("region", { name: "Saved text" })).toContainText("Ask us why.");
+  await page.getByRole("button", { name: "Copy text" }).click();
+  await expect(page.getByText("Copied.")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Paving that sinks\n\nAsk us why.");
+  await page.getByLabel("Upload your own").setInputFiles({ name: "a.png", mimeType: "image/png", buffer: png });
+  await page.getByRole("button", { name: "Use this photo" }).click();
+  await expect(page.getByText("Photo changed.")).toBeVisible();
+  const src = (await page.locator(".google-steps img").getAttribute("src"))!;
+  expect((await page.request.get(src)).headers()["content-type"]).toBe("image/jpeg");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download photo" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^google-post-\d+\.jpg$/);
+  await page.getByLabel("Or use one from the website").selectOption("paved-courtyard");
+  await page.getByRole("button", { name: "Use this photo" }).click();
+  await expect(page.locator(".google-steps img")).toHaveAttribute("src", /_next/);
+  expect((await page.request.get(src)).status()).toBe(404);
+  await page.getByRole("button", { name: "I scheduled it on Google" }).click();
+  await expect(page.locator(".ahead .tag")).toHaveText("Scheduled on Google");
+  await page.getByRole("button", { name: "I posted it on Google" }).click();
+  await expect(page.locator(".ahead .tag")).toHaveText("Posted on Google");
+  await page.goto("/admin/posts");
+  await expect(page.getByRole("heading", { name: "Posted on Google" })).toBeVisible();
+  await page.getByLabel("Topic").fill("Our own post");
+  await page.getByLabel("Button", { exact: true }).selectOption("learn");
+  await page.getByLabel("Post on").fill("2026-01-06");
+  await page.getByRole("button", { name: "Save and add a photo" }).click();
+  await expect(page.locator("p[role=alert]")).toContainText("Add the link");
+  await page.getByLabel("Button", { exact: true }).selectOption("call");
+  await page.getByRole("button", { name: "Save and add a photo" }).click();
+  await expect(page.getByRole("heading", { name: "Our own post" })).toBeVisible();
+  await expect(page.getByText("Late.")).toBeVisible();
+  await page.goto("/admin");
+  await expect(page.getByRole("link", { name: /^1\s*Google posts due$/ })).toBeVisible();
+  await context.close();
+});
+
 test("a disabled account is signed out at once, and deleting a customer removes everything", async ({ browser }) => {
   const admin = await browser.newPage(), staffContext = await browser.newContext(), staff = await staffContext.newPage();
   await signIn(staff, "staff");
@@ -280,7 +331,7 @@ test("accessibility: no detectable WCAG A or AA problems, on the site or in the 
   await signIn(page, "admin");
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const url of ["/admin", "/admin/enquiries", "/admin/customers", "/admin/quotations", "/admin/projects", "/admin/testimonials", "/admin/settings"]) await check(url);
+    for (const url of ["/admin", "/admin/enquiries", "/admin/customers", "/admin/quotations", "/admin/projects", "/admin/testimonials", "/admin/posts", "/admin/posts/1", "/admin/settings"]) await check(url);
   }
   expect(found).toEqual([]);
 });

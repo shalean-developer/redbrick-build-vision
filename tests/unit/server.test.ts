@@ -37,7 +37,7 @@ describe("migrations", () => {
     try {
       expect(() => migrate(db)).toThrow();
       expect(db.prepare("SELECT name FROM sqlite_master WHERE name = 'half'").get()).toBeUndefined();
-      expect(db.prepare("SELECT MAX(id) AS v FROM schema_migrations").get()!.v).toBe(1);
+      expect(db.prepare("SELECT MAX(id) AS v FROM schema_migrations").get()!.v).toBe(migrations.at(-2)!.id);
     } finally { migrations.pop(); }
   });
 });

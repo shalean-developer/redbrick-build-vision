@@ -311,8 +311,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tag { display: inline-block; padding: 2px 10px; border-radius: 3px; background: var(--stone); font-weight: 550; white-space: nowrap; }
 .tag.new, .tag.draft { background: #fbdcd3; color: #6d1c10; }
-.tag.won, .tag.accepted, .tag.on { background: #d8ecdf; color: #14502f; }
-.tag.contacted, .tag.quoted, .tag.sent { background: #dbe7f3; color: #1d4266; }
+.tag.won, .tag.accepted, .tag.on, .tag.posted { background: #d8ecdf; color: #14502f; }
+.tag.contacted, .tag.quoted, .tag.sent, .tag.scheduled { background: #dbe7f3; color: #1d4266; }
 .bars { display: grid; gap: 10px; }
 .bars li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 2.5em; gap: 12px; align-items: center; }
 .bars i { display: block; height: 16px; background: var(--brick); min-width: 3px; }
@@ -320,6 +320,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .inline .field { flex: 1 1 170px; }
 .danger { color: var(--brick-dark); }
+.google-steps { display: grid; gap: 18px; counter-reset: step; }
+.google-steps li { display: grid; gap: 10px; justify-items: start; min-width: 0; counter-increment: step; }
+.google-steps li > p:first-child::before { content: counter(step) ". "; font-weight: 650; }
+.google-steps .pre { width: 100%; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); }
+.google-steps .pre[tabindex] { max-height: 300px; overflow-y: auto; }
+.google-steps img { width: 220px; aspect-ratio: 4 / 3; object-fit: cover; }
+.ideas li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ideas li span { flex: 1 1 200px; }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 .thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .quote-sheet { background: #fff; padding: clamp(22px, 4vw, 54px); border: 1px solid var(--line); display: grid; gap: 24px; }

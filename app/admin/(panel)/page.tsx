@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { statuses, when, type EnquiryRow } from "@/lib/admin";
+import { today } from "@/lib/posts";
 import { requireUser } from "@/lib/server/auth";
 import { all, one } from "@/lib/server/db";
 import { emailReady } from "@/lib/server/email";
@@ -25,6 +26,7 @@ export default async function Overview() {
         <Link href="/admin/quotations"><b>{count("SELECT COUNT(*) AS n FROM quotations WHERE status = 'sent'")}</b>Quotes awaiting an answer</Link>
         <Link href="/admin/enquiries?status=won"><b>{count("SELECT COUNT(*) AS n FROM enquiries WHERE status = 'won'")}</b>Jobs won</Link>
         <Link href="/admin/projects"><b>{count("SELECT COUNT(*) AS n FROM projects WHERE published = 1")}</b>Projects added</Link>
+        <Link href="/admin/posts"><b>{count("SELECT COUNT(*) AS n FROM google_posts WHERE status IN ('draft', 'ready') AND planned_for <= ?", today())}</b>Google posts due</Link>
       </div>
       <div className="acols">
         <section className="panel"><h2>Waiting for a first reply</h2>

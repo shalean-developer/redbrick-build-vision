@@ -35,7 +35,7 @@ Browser tests use their own database in `test-results/` and a fake email service
 | `lib/server` | Database, sign-in, files and email. Never sent to the browser |
 | `DATA_DIR` (default `data/`) | Private data: `site.db`, `uploads/`, `backups/`. Never committed |
 
-Staff manage enquiries, customers, quotations, new projects with photos, testimonials and accounts in the dashboard. Service text, guides and page titles stay in the code, where each change is reviewed and can be undone.
+Staff manage enquiries, customers, quotations, new projects with photos, testimonials, a plan of Google Business Profile posts, and accounts in the dashboard. The plan does not post to Google: staff copy each post there and record it. Service text, guides and page titles stay in the code, where each change is reviewed and can be undone.
 
 ## Two kinds of build
 
