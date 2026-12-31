@@ -9,6 +9,7 @@ import masonry from "@/assets/gallery/edlick-07.png";
 import plumbing from "@/assets/gallery/edlick-08.png";
 import shelving from "@/assets/gallery/edlick-09.png";
 import coating from "@/assets/gallery/edlick-10.png";
+import alterations from "@/assets/gallery/edlick-11.jpg";
 
 export type ProjectImage = { src: string | StaticImageData; alt: string; width?: number; height?: number };
 export type Project = {
@@ -37,7 +38,7 @@ const photo = (slug: string, title: string, service: string, src: StaticImageDat
   ({ slug, title, service, location: area, ...(jobs[slug] && { ...jobs[slug], updated: "2026-12-31" }), stage: "", completedOn: "", description, scope, images: [{ src, alt }] });
 
 /**
- * The original portfolio: nine jobs in ten photos. The owner has confirmed that they show genuine Team Edlick work.
+ * The original portfolio: ten jobs in eleven photos. The owner has confirmed that they show genuine Team Edlick work.
  * Text describes only what is visible in each photo, plus the area and year above. Do not add a client,
  * exact date or outcome without a job record. New projects are added in the dashboard.
  */
@@ -57,6 +58,9 @@ export const portfolio: Project[] = [
   photo("masonry-and-slab-work", "House brickwork and concrete", "construction", masonry,
     "Builders in hard hats laying bricks and mixing concrete inside a partly built brick structure",
     "Brickwork and concrete under way on a house build, with the team on two levels.", ["Brickwork", "Concrete mixing and placing", "Clearing and sorting of rubble"]),
+  photo("wall-removal-and-bricked-up-openings", "Wall removal and bricked-up openings", "renovations", alterations,
+    "Two workers beside a plastered building with its upper walls partly broken down and window openings bricked up",
+    "The upper walls of a plastered building partly broken down, with old openings bricked up and rubble being cleared.", ["Breaking down upper walls", "Bricking up openings", "Clearing rubble"]),
   photo("large-format-floor-tiling", "Large-format floor tiling", "tiling", tiling,
     "Workers laying large pale floor tiles across a commercial interior",
     "Large pale tiles being laid from a central line across an open interior.", ["Floor preparation", "Setting-out from a centre line", "Large-format floor tiles"]),
@@ -77,8 +81,8 @@ export const portfolio: Project[] = [
     "Built-in shelves being painted white by hand, with the timber back panel still exposed.", ["Priming and painting joinery", "Hand-finished edges"]),
 ];
 
-/** The job that represents each service. No portfolio job is filed under renovations, so built-in shelving, which is part of that service, stands in. */
-const example = (service: string) => portfolio.find((p) => (service === "renovations" ? p.slug === "built-in-shelving-paintwork" : p.service === service));
+/** The job that represents each service. */
+const example = (service: string) => portfolio.find((p) => p.service === service);
 export const serviceImage = (slug: string) => example(slug)!.images[0];
 
 /** 1200 x 630 crops for WhatsApp, Facebook and search previews. Dashboard projects use their own first photo. */
