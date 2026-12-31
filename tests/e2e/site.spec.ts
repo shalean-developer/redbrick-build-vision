@@ -65,7 +65,7 @@ test("every page works: links, titles, headings, images, widths and console", as
   }
   expect(problems).toEqual([]);
   for (const icon of ["/favicon.ico", "/apple-touch-icon.png", ...shares]) expect([icon, (await request.get(icon)).status()]).toEqual([icon, 200]);
-  expect(shares.size).toBeGreaterThan(10);
+  expect(shares.size).toBeGreaterThan(9);
   expect(seen.size).toBeGreaterThan(62);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>https:\/\/teamedlick\.co\.za(.*?)<\/loc>/g)].map((m) => m[1] || "/");
@@ -76,7 +76,7 @@ test("every page works: links, titles, headings, images, widths and console", as
 });
 
 test("old addresses redirect once, and security headers are set", async ({ request }) => {
-  for (const [from, to] of [["/services/tiling/cape-town", "/services/tiling"], ["/services/paving/johannesburg", "/services/paving"], ["/locations/johannesburg", "/locations/cape-town"], ["/privacy", "/privacy-policy"], ["/request-a-quote", "/contact"]]) {
+  for (const [from, to] of [["/services/tiling/cape-town", "/services/tiling"], ["/services/paving/johannesburg", "/services/paving"], ["/locations/johannesburg", "/locations/cape-town"], ["/privacy", "/privacy-policy"], ["/projects/flat-roof-bitumen-coating", "/projects/torch-on-roof-membrane"], ["/request-a-quote", "/contact"]]) {
     const r = await request.get(from, { maxRedirects: 0 });
     expect([r.status(), r.headers().location]).toEqual([308, to]);
   }

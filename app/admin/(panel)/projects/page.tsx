@@ -18,7 +18,7 @@ export default async function Projects() {
       <div className="acols">
         <section className="panel"><h2>Added here</h2>
           {rows.length ? <table className="table stack"><thead><tr><th>Title</th><th>Service</th><th className="num">Photos</th><th>Website</th></tr></thead><tbody>{rows.map((p) => <tr key={p.id}><td data-l="Title"><Link href={`/admin/projects/${p.id}`}>{p.title}</Link></td><td data-l="Service">{getService(p.service)?.name}</td><td data-l="Photos" className="num">{p.photos}</td><td data-l="Website"><span className={`tag ${p.published ? "on" : ""}`}>{p.published ? "Shown" : "Hidden"}</span></td></tr>)}</tbody></table> : <p className="muted">No projects added yet. Start with the form on this page, then add photos.</p>}
-          <p className="muted">The website also shows the {portfolio.length} original portfolio photos. Those are part of the website&apos;s code.</p>
+          <p className="muted">The website also shows the {portfolio.length} original portfolio projects. Those are part of the website&apos;s code.</p>
         </section>
         <ActionForm action={saveProject} label="Save and add photos"><h2>New project</h2><ProjectFields /></ActionForm>
       </div>

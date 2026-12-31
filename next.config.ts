@@ -33,6 +33,8 @@ const nextConfig: NextConfig = preview
           { source: "/terms", destination: "/terms-conditions", permanent: true },
           { source: "/quote", destination: "/contact", permanent: true },
           { source: "/request-a-quote", destination: "/contact", permanent: true },
+          // Two photos of the same Sea Point roof once had a page each.
+          { source: "/projects/flat-roof-bitumen-coating", destination: "/projects/torch-on-roof-membrane", permanent: true },
           { source: "/locations/johannesburg", destination: "/locations/cape-town", permanent: true },
           { source: "/services/:serviceSlug/johannesburg", destination: "/services/:serviceSlug", permanent: true },
           { source: "/services/:serviceSlug/cape-town", destination: "/services/:serviceSlug", permanent: true },

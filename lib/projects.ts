@@ -21,7 +21,7 @@ export type Project = {
 };
 
 const area = "Cape Town area";
-/** Area and year of each job, given by the owner on 31 December 2026. `flat-roof-bitumen-coating` has none yet. */
+/** Area and year of each job, given by the owner on 31 December 2026. */
 const jobs: Record<string, { location: string; year: string }> = {
   "brick-building-roof-trusses": { location: "Pringle Bay", year: "2021" },
   "paved-courtyard": { location: "Brackenfell", year: "2023" },
@@ -37,7 +37,7 @@ const photo = (slug: string, title: string, service: string, src: StaticImageDat
   ({ slug, title, service, location: area, ...(jobs[slug] && { ...jobs[slug], updated: "2026-12-31" }), stage: "", completedOn: "", description, scope, images: [{ src, alt }] });
 
 /**
- * The ten original portfolio photos. The owner has confirmed that they show genuine Team Edlick work.
+ * The original portfolio: nine jobs in ten photos. The owner has confirmed that they show genuine Team Edlick work.
  * Text describes only what is visible in each photo, plus the area and year above. Do not add a client,
  * exact date or outcome without a job record. New projects are added in the dashboard.
  */
@@ -60,12 +60,15 @@ export const portfolio: Project[] = [
   photo("large-format-floor-tiling", "Large-format floor tiling", "tiling", tiling,
     "Workers laying large pale floor tiles across a commercial interior",
     "Large pale tiles being laid from a central line across an open interior.", ["Floor preparation", "Setting-out from a centre line", "Large-format floor tiles"]),
-  photo("torch-on-roof-membrane", "Torch-on roof membrane", "waterproofing", waterproofing,
-    "Worker heating a roll of torch-on waterproofing membrane on a flat roof",
-    "Torch-on membrane being heated and rolled out over a flat roof surface.", ["Torch-on membrane", "Overlapped joints"]),
-  photo("flat-roof-bitumen-coating", "Flat roof coating", "waterproofing", coating,
-    "Worker spreading a black bitumen coating by hand across a flat roof",
-    "A black coating being spread by hand across the joints of a large flat roof.", ["Coating over existing sheets", "Joint treatment"]),
+  {
+    ...photo("torch-on-roof-membrane", "Flat roof waterproofing", "waterproofing", waterproofing,
+      "Worker heating a roll of torch-on waterproofing membrane on a flat roof",
+      "Torch-on membrane being heated and rolled out over a flat roof, and a black coating spread over it.", ["Torch-on membrane", "Overlapped joints", "Coating spread over the sheets", "Joint treatment"]),
+    images: [
+      { src: waterproofing, alt: "Worker heating a roll of torch-on waterproofing membrane on a flat roof" },
+      { src: coating, alt: "Worker spreading a black bitumen coating by hand across a flat roof" },
+    ],
+  },
   photo("external-drainage-pipes", "External drainage pipes", "plumbing", plumbing,
     "Drainage pipes with several branches laid in an open trench beside a plastered wall",
     "A run of drainage pipe with several branch connections, laid in an open trench beside a building.", ["Trench excavation", "Main drain and branch connections"]),
