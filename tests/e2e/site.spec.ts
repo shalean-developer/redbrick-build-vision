@@ -53,7 +53,7 @@ test("every page works: links, titles, headings, images, widths and console", as
     if (info.broken.length || info.noAlt) bad(`images ${info.broken} without alt ${info.noAlt}`);
     if (info.canonical !== `https://teamedlick.co.za${url === "/" ? "/" : url}`) bad(`canonical ${info.canonical}`);
     if (!info.og || !info.schema.includes("graph")) bad("sharing image or business data missing");
-    if (info.description.length < 100 || info.description.length > 175) bad(`description has ${info.description.length} characters`);
+    if (info.description.length < 100 || info.description.length > 160) bad(`description has ${info.description.length} characters`);
     if (info.title.length > 65) bad(`title has ${info.title.length} characters`);
     for (const [map, value] of [[titles, info.title], [descriptions, info.description], [headings, info.heading]] as const) { if (map.has(value)) bad(`same title, description or heading as ${map.get(value)}`); map.set(value, url); }
     if (info.og) shares.add(new URL(info.og).pathname);
@@ -70,6 +70,9 @@ test("every page works: links, titles, headings, images, widths and console", as
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>https:\/\/teamedlick\.co\.za(.*?)<\/loc>/g)].map((m) => m[1] || "/");
   expect(listed.sort()).toEqual([...seen].sort());
+  // The Cape Town page was once reachable from the Areas page only.
+  await page.goto("/services/tiling");
+  expect(await page.locator('a[href="/locations/cape-town"]').count()).toBeGreaterThan(0);
 });
 
 test("old addresses redirect once, and security headers are set", async ({ request }) => {

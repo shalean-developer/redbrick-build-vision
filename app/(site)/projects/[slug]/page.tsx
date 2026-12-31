@@ -19,9 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   if (!p) return {};
   const image = p.images[0].src;
-  const end = ` ${getService(p.service)!.name} work by Team Edlick Construction, ${p.location || "Cape Town"}.`;
+  const end = ` ${getService(p.service)!.name} work by Team Edlick, ${p.location || "Cape Town"}.`;
   const intro = p.description || `${p.title}.`;
-  const description = intro.length + end.length <= 170 ? intro + end : intro;
+  const description = intro.length + end.length <= 160 ? intro + end : intro;
   return pageMetadata(`/projects/${p.slug}`, `${p.title} | Team Edlick Projects`, description, { image: shareImage(p.slug) ?? (typeof image === "string" ? image : image.src) });
 }
 

@@ -22,7 +22,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </div>
             <nav aria-label="Services"><h2>Services</h2><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
             <nav aria-label="Company"><h2>Company</h2><ul>
-              <li><Link href="/projects">Projects</Link></li><li><Link href="/about">About us</Link></li><li><Link href="/locations">Areas we serve</Link></li><li><Link href="/blog">Building guides</Link></li>
+              <li><Link href="/projects">Projects</Link></li><li><Link href="/about">About us</Link></li><li><Link href="/locations">Areas we serve</Link></li><li><Link href="/locations/cape-town">Builders in Cape Town</Link></li><li><Link href="/blog">Building guides</Link></li>
               <li><Link href="/faq">Questions</Link></li><li><Link href="/careers">Work with us</Link></li><li><Link href="/partners/shalean-cleaning-services">Cleaning referrals</Link></li>
             </ul></nav>
             <nav aria-label="Get in touch"><h2>Get in touch</h2><ul>

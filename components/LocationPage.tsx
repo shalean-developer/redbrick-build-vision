@@ -24,7 +24,7 @@ export function LocationPage({ name, path, heading, lead, photo, localTitle, loc
   const projects = [...wanted.flatMap((s) => all.filter((p) => p.service === s).slice(0, 1)), ...all].filter((p, i, list) => list.indexOf(p) === i).slice(0, 3);
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Construction services in ${name}`, serviceType: services.map((s) => s.name), url: pageUrl(path), provider: { "@id": `${siteOrigin}/#organization` }, areaServed: { "@type": "Place", name: place } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Construction services in ${name}`, serviceType: services.map((s) => s.name), description: lead, url: pageUrl(path), provider: { "@id": `${siteOrigin}/#organization` }, areaServed: { "@type": "Place", name: place } }} />
       <PageHead title={heading} lead={lead} image={serviceImage(photo)} trail={[{ name: "Areas", path: "/locations" }, { name, path }]}>
         <div className="btns"><Link className="btn" href="/contact#quote">Request a quote</Link></div>
       </PageHead>
