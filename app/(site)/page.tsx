@@ -11,7 +11,7 @@ import { getProjects, getTestimonials } from "@/lib/server/content";
 
 export const revalidate = 3600;
 export const metadata = pageMetadata("/", "Team Edlick Construction | Building & Renovations Cape Town",
-  "Bellville-based building team for construction, renovations, tiling, waterproofing, paving, painting, decking and plumbing across Cape Town. Request a written quote.",
+  "Bellville building team for construction, renovations, tiling, waterproofing, paving, painting, decking and plumbing across Cape Town. Request a written quote.",
   { keywords: ["construction Cape Town", "renovations Cape Town", "building contractor Bellville", "tiling Cape Town", "waterproofing Cape Town", "paving Cape Town"] });
 
 function Brick({ slug, sizes, priority }: { slug: string; sizes: string; priority?: boolean }) {
@@ -23,7 +23,9 @@ export default function HomePage() {
   const projects = getProjects().slice(0, 3);
   const testimonials = getTestimonials();
   const desktop = "(min-width: 860px) 25vw, 1px";
-  const phone = "(min-width: 860px) 1px, 65vw";
+  // Phone rows hold one wide and one narrow photo. The narrow one is cropped to fit its height, so it needs more than its 35% share.
+  const wide = "(min-width: 860px) 1px, 65vw";
+  const narrow = "(min-width: 860px) 1px, 45vw";
   return (
     <>
       <section className="hero dark">
@@ -40,10 +42,10 @@ export default function HomePage() {
             <div className="course"><Brick slug="plumbing" sizes={desktop} /><Brick slug="renovations" sizes={desktop} /><Brick slug="waterproofing" sizes={desktop} /><Brick slug="tiling" sizes={desktop} /><All /></div>
           </nav>
           <nav className="wall slim-wall" aria-label="Services, with photos of our work">
-            <div className="course"><Brick slug="construction" sizes={phone} priority /><Brick slug="plumbing" sizes={phone} /></div>
-            <div className="course"><Brick slug="tiling" sizes={phone} /><Brick slug="paving" sizes={phone} /></div>
-            <div className="course"><Brick slug="waterproofing" sizes={phone} /><Brick slug="renovations" sizes={phone} /></div>
-            <div className="course"><Brick slug="painting" sizes={phone} /><Brick slug="decking-flooring" sizes={phone} /></div>
+            <div className="course"><Brick slug="construction" sizes={wide} priority /><Brick slug="plumbing" sizes={narrow} /></div>
+            <div className="course"><Brick slug="tiling" sizes={narrow} /><Brick slug="paving" sizes={wide} /></div>
+            <div className="course"><Brick slug="waterproofing" sizes={wide} /><Brick slug="renovations" sizes={narrow} /></div>
+            <div className="course"><Brick slug="painting" sizes={narrow} /><Brick slug="decking-flooring" sizes={wide} /></div>
           </nav>
         </div>
       </section>

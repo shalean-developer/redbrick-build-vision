@@ -39,7 +39,7 @@
 | No opening hours, map position, `favicon.ico` or proper Apple icon | Added. Hours and position come from the Google Business Profile |
 | Phone: address and hours wrapped badly, pale strip under the footer, long breadcrumbs took two lines | Fixed |
 
-Tests now fail if a title is over 65 characters, a description is outside 100 to 175, a heading repeats, a sharing image is missing, or a guide has a broken link.
+Tests now fail if a title is over 65 characters, a description is outside 100 to 160, a heading repeats, a sharing image is missing, or a guide has a broken link.
 
 ## Database
 

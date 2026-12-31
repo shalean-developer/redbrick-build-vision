@@ -13,6 +13,8 @@ import coating from "@/assets/gallery/edlick-10.png";
 export type ProjectImage = { src: string | StaticImageData; alt: string; width?: number; height?: number };
 export type Project = {
   slug: string; title: string; service: string; location: string;
+  /** Dashboard projects only: the date of the last edit, for the sitemap. */
+  updated?: string;
   stage: "" | "in-progress" | "completed"; completedOn: string; description: string; scope: string[]; images: ProjectImage[];
 };
 
