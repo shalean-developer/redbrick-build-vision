@@ -50,6 +50,10 @@ test("services, projects and guides refer to each other correctly", () => {
   expect(new Set(portfolio.map((p) => p.slug)).size).toBe(portfolio.length);
   for (const p of portfolio) { expect(getService(p.service)).toBeTruthy(); expect(p.completedOn + p.stage).toBe(""); }
 });
+test("the area and year of a job are given together, and one job is still without them", () => {
+  expect(portfolio.filter((p) => !p.year).map((p) => p.slug)).toEqual(["flat-roof-bitumen-coating"]);
+  for (const p of portfolio) expect(p.location === "Cape Town area", p.slug).toBe(!p.year);
+});
 test("area pages are complete and written individually", () => {
   const own = ["slug", "name", "description", "lead", "about"] as const;
   for (const k of own) expect(new Set(areas.map((a) => a[k])).size, k).toBe(areas.length);

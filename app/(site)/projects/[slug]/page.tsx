@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/PageHead";
 import { ProjectCard, stageLabel } from "@/components/ProjectCard";
 import { QuoteBand } from "@/components/QuoteBand";
+import { areas } from "@/lib/locations";
 import { shareImage } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -19,16 +20,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   if (!p) return {};
   const image = p.images[0].src;
-  const end = ` ${getService(p.service)!.name} work by Team Edlick, ${p.location || "Cape Town"}.`;
+  const end = ` ${getService(p.service)!.name} work by Team Edlick, ${[p.location || "Cape Town", p.year].filter(Boolean).join(", ")}.`;
   const intro = p.description || `${p.title}.`;
   const description = intro.length + end.length <= 160 ? intro + end : intro;
-  return pageMetadata(`/projects/${p.slug}`, `${p.title} | Team Edlick Projects`, description, { image: shareImage(p.slug) ?? (typeof image === "string" ? image : image.src) });
+  const placed = `${p.title}, ${p.location} | Team Edlick`;
+  return pageMetadata(`/projects/${p.slug}`, p.year && placed.length <= 65 ? placed : `${p.title} | Team Edlick Projects`, description, { image: shareImage(p.slug) ?? (typeof image === "string" ? image : image.src) });
 }
 
 export default async function ProjectPage({ params }: Props) {
   const p = await find(params);
   if (!p) notFound();
   const service = getService(p.service)!;
+  const place = areas.find((a) => a.name === p.location);
   const others = getProjects().filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.service === p.service) - Number(a.service === p.service)).slice(0, 3);
   return (
     <>
@@ -41,7 +44,8 @@ export default async function ProjectPage({ params }: Props) {
             {p.description && <p className="lead">{p.description}</p>}
             <dl className="facts">
               <div><dt>Service</dt><dd><Link href={`/services/${service.slug}`}>{service.name}</Link></dd></div>
-              {p.location && <div><dt>Location</dt><dd>{p.location}</dd></div>}
+              {p.location && <div><dt>Location</dt><dd>{place ? <Link href={`/locations/${place.slug}`}>{p.location}</Link> : p.location}</dd></div>}
+              {p.year && <div><dt>Year</dt><dd>{p.year}</dd></div>}
               {p.stage && <div><dt>Status</dt><dd>{stageLabel[p.stage]}</dd></div>}
               {p.completedOn && <div><dt>Completed</dt><dd>{new Date(p.completedOn).toLocaleDateString("en-ZA", { month: "long", year: "numeric", timeZone: "UTC" })}</dd></div>}
             </dl>

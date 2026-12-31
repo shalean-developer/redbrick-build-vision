@@ -19,12 +19,13 @@
 - **Jobs:** the three adverts are confirmed open and shown. Remove them from `lib/careers.ts` when filled.
 - **VAT:** not registered. Quotations, quotation emails and the terms say so.
 - **Reviews:** only on Google, so the site links there. Ratings and quotes are not copied, because they go out of date.
-- **Areas:** 25 area pages, up from 1, in `lib/locations.ts`, plus the Cape Town page. Each covers local ground, weather, housing and rules. None claims finished work in that area. Old addresses are unchanged.
+- **Areas:** 25 area pages, up from 1, in `lib/locations.ts`, plus the Cape Town page. Each covers local ground, weather, housing and rules. Work in that area is claimed only where a project page records it. Old addresses are unchanged.
 - **Terms rewritten**, not reviewed by a lawyer:
   - "maintains appropriate insurance coverage" removed, because nobody has confirmed it. Clients are told to ask for current details.
   - The three-month cover on parts and labour for repairs is stated (Consumer Protection Act, section 57).
   - The liability limit now applies only as far as the law allows.
   - New terms no longer apply to jobs already accepted, and prices change only with written agreement.
+- **Project areas and years**, given on 31 December 2026 and kept in `lib/projects.ts`. `flat-roof-bitumen-coating` still has none.
 
 ## Design and SEO audit, 22 December 2026 (evening)
 
