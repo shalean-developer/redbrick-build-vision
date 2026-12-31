@@ -31,6 +31,7 @@ Do not offer rewards or discounts in exchange for positive reviews.
 
 ## Weekly
 
+- Put the next post from the Google posts page of the dashboard on Google Business Profile, and mark it there.
 - Add 2–5 genuine project photos to Google Business Profile when available.
 - Respond to every new Google review.
 - Check phone, hours, website and address for accuracy.

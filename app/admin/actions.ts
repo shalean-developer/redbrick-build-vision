@@ -5,12 +5,15 @@ import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { quoteStatuses, statuses, type EnquiryRow, type QuotationRow } from "@/lib/admin";
 import { parseItems, quoteTotal, lineTotal, rand, type QuoteItem } from "@/lib/money";
+import { hasContactDetails, ideas, maxPostLength, nextSlot, postButtons, postStatuses, starters, today, uploadedPhoto, type PostRow } from "@/lib/posts";
+import { portfolio } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { siteName, vatNote } from "@/lib/site";
 import { endSessions, login, logout, requireUser } from "@/lib/server/auth";
+import { getProjects } from "@/lib/server/content";
 import { all, audit, now, one, run, transaction } from "@/lib/server/db";
 import { sendEmail, signature } from "@/lib/server/email";
-import { maxFileBytes, remove, save, sniff } from "@/lib/server/files";
+import { maxFileBytes, read, remove, save, sniff } from "@/lib/server/files";
 import { hashPassword, minPasswordLength, verifyPassword } from "@/lib/server/password.mjs";
 
 export type State = { error?: string; ok?: string } | undefined;
@@ -208,6 +211,99 @@ export async function deleteTestimonial(f: FormData) {
   run("DELETE FROM testimonials WHERE id = ?", id(f));
   audit(user.email, "testimonial deleted", String(id(f)));
   refreshSite();
+}
+
+/* Posts for the Google Business Profile. Nothing is sent to Google: staff record what they did there. */
+const refreshPosts = () => revalidatePath("/admin", "layout");
+const getPost = (n: number) => one<PostRow>("SELECT * FROM google_posts WHERE id = ?", n);
+/** Google takes JPG and PNG photos of 250 px or more, and re-encoding removes stored location details. */
+async function saveJpeg(bytes: Uint8Array) {
+  const { data, info } = await sharp(bytes, { limitInputPixels: 60_000_000 }).rotate().resize(1920, 1920, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#fff" }).jpeg({ quality: 86 }).toBuffer({ resolveWithObject: true });
+  return Math.min(info.width, info.height) < 250 ? undefined : save(data, "jpg");
+}
+export async function savePost(_: State, f: FormData): Promise<State> {
+  const user = await requireUser();
+  const topic = text(f, "topic", 120), body = text(f, "body", 10_000).replace(/\r\n/g, "\n"), button = text(f, "button"), link = text(f, "link", 500), date = text(f, "planned_for", 10);
+  if (topic.length < 4) return { error: "Give the post a topic." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return { error: "Choose the day you want to post it." };
+  if (body.length > maxPostLength) return { error: `The text has ${body.length} characters. Google allows ${maxPostLength}.` };
+  if (!Object.hasOwn(postButtons, button)) return { error: "Choose a button." };
+  if (link && !(link.startsWith("https://") && URL.canParse(link))) return { error: "The link must start with https://" };
+  if ((button === "learn" || button === "book") && !link) return { error: "Add the link that the button opens." };
+  const values = [topic, body, button, link, date, now()] as const;
+  if (f.get("id")) {
+    const n = id(f), post = getPost(n);
+    if (!post) return { error: "This post no longer exists." };
+    if (!body && post.status !== "draft") return { error: "Write the text first, or change the status back to draft." };
+    run("UPDATE google_posts SET topic = ?, body = ?, button = ?, link = ?, planned_for = ?, updated_at = ? WHERE id = ?", ...values, n);
+    audit(user.email, "google post saved", String(n));
+    refreshPosts();
+    const onGoogle = post.status === "scheduled" || post.status === "posted";
+    return { ok: `Saved.${onGoogle ? " Change it on Google too, because this page can't do that." : ""}${hasContactDetails(body) ? " Google may refuse a post with a phone number or email address in the text. Use the Call now button instead." : ""}` };
+  }
+  const n = Number(run("INSERT INTO google_posts (topic, body, button, link, planned_for, updated_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", ...values, now()).lastInsertRowid);
+  audit(user.email, "google post planned", String(n));
+  refreshPosts();
+  redirect(`/admin/posts/${n}`);
+}
+/** Adds one idea to the plan, or all the first posts that are not in it yet, each on the next free Tuesday. */
+export async function planIdeas(f: FormData) {
+  const user = await requireUser();
+  const projects = getProjects(), key = text(f, "key");
+  const chosen = key ? ideas(projects).filter((i) => i.key === key) : starters;
+  for (const idea of chosen) {
+    if (one("SELECT 1 AS x FROM google_posts WHERE idea = ?", idea.key)) continue;
+    let photo = idea.photo;
+    if (!photo) {
+      const cover = one<{ stored_name: string }>("SELECT i.stored_name FROM project_images i JOIN projects p ON p.id = i.project_id WHERE 'project:' || p.slug = ? ORDER BY i.position, i.id", idea.key);
+      try { if (cover) photo = (await saveJpeg(new Uint8Array(await read(cover.stored_name)))) ?? ""; } catch { /* The post is still useful without its photo. */ }
+    }
+    const date = nextSlot(all<{ planned_for: string }>("SELECT planned_for FROM google_posts").map((p) => p.planned_for));
+    const added = run("INSERT OR IGNORE INTO google_posts (topic, body, button, link, photo, planned_for, idea, created_at, updated_at) VALUES (?, ?, 'learn', ?, ?, ?, ?, ?, ?)", idea.topic, idea.body, idea.link, photo, date, idea.key, now(), now()).changes;
+    if (added) audit(user.email, "google post planned", idea.topic);
+    else await remove(uploadedPhoto(photo));
+  }
+  refreshPosts();
+}
+export async function setPostStatus(_: State, f: FormData): Promise<State> {
+  const user = await requireUser();
+  const status = text(f, "status"), post = getPost(id(f));
+  if (!Object.hasOwn(postStatuses, status)) throw new Error("Unknown status");
+  if (!post) return { error: "This post no longer exists." };
+  if (!post.body && status !== "draft") return { error: "Write and save the text first." };
+  run("UPDATE google_posts SET status = ?, posted_on = ?, updated_at = ? WHERE id = ?", status, status === "posted" ? post.posted_on || today() : "", now(), post.id);
+  audit(user.email, "google post status", `${post.id}: ${status}`);
+  refreshPosts();
+}
+export async function setPostPhoto(_: State, f: FormData): Promise<State> {
+  const user = await requireUser();
+  const post = getPost(id(f)), file = f.get("photo"), slug = text(f, "website_photo");
+  if (!post) return { error: "This post no longer exists." };
+  let photo: string | undefined;
+  if (file && typeof file !== "string" && file.size) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (file.size > maxFileBytes || !sniff(bytes)?.mime.startsWith("image/")) return { error: "Use a JPG, PNG or WebP photo of up to 8 MB." };
+    try { photo = await saveJpeg(bytes); } catch { return { error: "This file could not be read as a photo." }; }
+    if (!photo) return { error: "This photo is too small. Google needs at least 250 by 250 pixels." };
+  } else if (portfolio.some((p) => p.slug === slug)) photo = slug;
+  if (!photo) return { error: "Choose a photo first." };
+  run("UPDATE google_posts SET photo = ?, updated_at = ? WHERE id = ?", photo, now(), post.id);
+  await remove(uploadedPhoto(post.photo));
+  audit(user.email, "google post photo changed", String(post.id));
+  refreshPosts();
+  return { ok: "Photo changed." };
+}
+export async function deletePost(f: FormData) {
+  const user = await requireUser();
+  const post = getPost(id(f));
+  if (!f.get("sure")) return;
+  if (post) {
+    run("DELETE FROM google_posts WHERE id = ?", post.id);
+    await remove(uploadedPhoto(post.photo));
+    audit(user.email, "google post deleted", post.topic);
+  }
+  refreshPosts();
+  redirect("/admin/posts");
 }
 
 /* Staff and settings */
