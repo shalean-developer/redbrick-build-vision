@@ -12,7 +12,7 @@ export function ProjectCard({ project, sizes = "(min-width: 900px) 30vw, (min-wi
       <Link href={`/projects/${project.slug}`}>
         <div className="pic"><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} unoptimized={typeof image.src === "string" || undefined} /></div>
         <H>{project.title}</H>
-        <p>{[getService(project.service)?.name, project.location, stageLabel[project.stage]].filter(Boolean).join(", ")}</p>
+        <p>{[getService(project.service)?.name, project.location, project.year, stageLabel[project.stage]].filter(Boolean).join(", ")}</p>
       </Link>
     </article>
   );

@@ -19,9 +19,10 @@ type Props = {
 export function LocationPage({ name, path, heading, lead, photo, localTitle, local, factors, jobs, nearby }: Props) {
   const place = name.startsWith("Cape Town") ? `${name}, Western Cape` : `${name}, Cape Town, Western Cape`;
   const all = getProjects();
-  // Work for the services this page is about comes first.
+  // Work done in this area comes first, then work for the services this page is about.
+  const here = all.filter((p) => p.location === name).slice(0, 3);
   const wanted = jobs?.map((j) => j.service) ?? [];
-  const projects = [...wanted.flatMap((s) => all.filter((p) => p.service === s).slice(0, 1)), ...all].filter((p, i, list) => list.indexOf(p) === i).slice(0, 3);
+  const projects = [...here, ...wanted.flatMap((s) => all.filter((p) => p.service === s).slice(0, 1)), ...all].filter((p, i, list) => list.indexOf(p) === i).slice(0, 3);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Construction services in ${name}`, serviceType: services.map((s) => s.name), description: lead, url: pageUrl(path), provider: { "@id": `${siteOrigin}/#organization` }, areaServed: { "@type": "Place", name: place } }} />
@@ -44,7 +45,8 @@ export function LocationPage({ name, path, heading, lead, photo, localTitle, loc
         </div>
       </div></section>
       <section className="band"><div className="wrap">
-        <div className="head"><h2>Our work</h2><p className="lead">These photos come from the wider Cape Town area{name === "Cape Town" ? "" : `, not specifically from ${name}`}.</p></div>
+        <div className="head"><h2>Our work</h2><p className="lead">{name === "Cape Town" ? "Photos from our jobs in and around Cape Town." : !here.length ? `These photos come from our jobs in other areas, not from ${name}.`
+          : `${here.length > 1 ? `The first ${here.length} photos show` : "The first photo shows"} our work in ${name}.${here.length < 3 ? " The rest come from other areas." : ""}`}</p></div>
         <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
       </div></section>
       <QuoteBand title={`Planning building work in ${name}?`} about={`a project in ${name}`} />

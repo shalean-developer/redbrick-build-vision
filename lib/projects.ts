@@ -13,19 +13,33 @@ import coating from "@/assets/gallery/edlick-10.png";
 export type ProjectImage = { src: string | StaticImageData; alt: string; width?: number; height?: number };
 export type Project = {
   slug: string; title: string; service: string; location: string;
-  /** Dashboard projects only: the date of the last edit, for the sitemap. */
+  /** The year of the job, where only the year is known. */
+  year?: string;
+  /** The date of the last edit, for the sitemap. */
   updated?: string;
   stage: "" | "in-progress" | "completed"; completedOn: string; description: string; scope: string[]; images: ProjectImage[];
 };
 
 const area = "Cape Town area";
+/** Area and year of each job, given by the owner on 31 December 2026. `flat-roof-bitumen-coating` has none yet. */
+const jobs: Record<string, { location: string; year: string }> = {
+  "brick-building-roof-trusses": { location: "Pringle Bay", year: "2021" },
+  "paved-courtyard": { location: "Brackenfell", year: "2023" },
+  "timber-deck-mountain-view": { location: "Stellenbosch", year: "2024" },
+  "commercial-exterior-repaint": { location: "Woodstock", year: "2024" },
+  "masonry-and-slab-work": { location: "Constantia", year: "2025" },
+  "large-format-floor-tiling": { location: "Claremont", year: "2026" },
+  "torch-on-roof-membrane": { location: "Sea Point", year: "2026" },
+  "external-drainage-pipes": { location: "Bellville", year: "2025" },
+  "built-in-shelving-paintwork": { location: "Watershed, V&A Waterfront", year: "2025" },
+};
 const photo = (slug: string, title: string, service: string, src: StaticImageData, alt: string, description: string, scope: string[]): Project =>
-  ({ slug, title, service, location: area, stage: "", completedOn: "", description, scope, images: [{ src, alt }] });
+  ({ slug, title, service, location: area, ...(jobs[slug] && { ...jobs[slug], updated: "2026-12-31" }), stage: "", completedOn: "", description, scope, images: [{ src, alt }] });
 
 /**
  * The ten original portfolio photos. The owner has confirmed that they show genuine Team Edlick work.
- * Text describes only what is visible in each photo. Do not add a suburb, client, date or outcome
- * without a job record. New projects are added in the dashboard.
+ * Text describes only what is visible in each photo, plus the area and year above. Do not add a client,
+ * exact date or outcome without a job record. New projects are added in the dashboard.
  */
 export const portfolio: Project[] = [
   photo("brick-building-roof-trusses", "Brick building with timber roof trusses", "construction", construction,
@@ -35,8 +49,8 @@ export const portfolio: Project[] = [
     "Two workers laying grey and sand coloured paving blocks in a walled courtyard",
     "Interlocking pavers being laid in a two-tone pattern across a walled courtyard with a vehicle gate.", ["Bedding layer", "Interlocking pavers in two colours", "Cutting in along the edges"]),
   photo("timber-deck-mountain-view", "Timber deck with a mountain view", "decking-flooring", decking,
-    "New timber deck boards beside a brick house, looking out over a valley and mountains",
-    "Deck boards being fixed alongside a house, with the valley and mountains beyond.", ["Timber deck boards", "Edge alignment along the building"]),
+    "New timber deck boards beside a brick building, looking out over a valley and mountains",
+    "Deck boards being fixed alongside a building on a wine farm, with the valley and mountains beyond.", ["Timber deck boards", "Edge alignment along the building"]),
   photo("commercial-exterior-repaint", "Commercial building exterior repaint", "painting", painting,
     "Painters on ladders repainting a commercial corner building in blue and grey",
     "A corner building being repainted in blue and grey, with several painters working from ladders.", ["Exterior walls on two street fronts", "Ladder access", "Two-colour finish"]),

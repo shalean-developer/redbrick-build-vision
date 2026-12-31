@@ -68,7 +68,7 @@ export default function HomePage() {
 
       <section className="band stone">
         <div className="wrap">
-          <div className="head"><h2>From our sites</h2><p className="lead">Real photos of Team Edlick at work around Cape Town.</p></div>
+          <div className="head"><h2>From our sites</h2><p className="lead">Real photos of Team Edlick at work in and around Cape Town.</p></div>
           <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
           <p className="more"><Link className="btn line" href="/projects">See all projects</Link></p>
         </div>
