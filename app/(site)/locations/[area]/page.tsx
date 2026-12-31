@@ -24,5 +24,5 @@ export default async function AreaPage({ params }: Props) {
   return <LocationPage name={a.name} path={`/locations/${a.slug}`} heading={`Building and renovation work in ${a.name}`} lead={a.lead} photo={a.jobs[0].service}
     localTitle="What is different here" local={a.about} factors={a.checks} jobs={a.jobs}
     nearby={<><p>We also quote in {a.includes.slice(0, -1).join(", ")} and {a.includes.at(-1)}.</p>
-      <p>{near.length > 0 && <>Nearby: {near.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={`/locations/${x.slug}`}>{x.name}</Link></span>)}. </>}<Link href="/locations">See all areas</Link></p></>} />;
+      <p>{near.length > 0 && <>Nearby: {near.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={`/locations/${x.slug}`}>{x.name}</Link></span>)}. </>}<Link href="/locations">See all areas</Link> or read about <Link href="/locations/cape-town">building work across Cape Town</Link>.</p></>} />;
 }

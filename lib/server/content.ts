@@ -2,7 +2,7 @@ import "server-only";
 import { portfolio, type Project } from "@/lib/projects";
 import { all } from "./db";
 
-type Row = { id: number; slug: string; title: string; service: string; location: string; stage: Project["stage"]; description: string; scope: string; completed_on: string };
+type Row = { id: number; slug: string; title: string; service: string; location: string; stage: Project["stage"]; description: string; scope: string; completed_on: string; updated_at: string };
 type ImageRow = { id: number; project_id: number; alt: string; width: number; height: number };
 export type Testimonial = { id: number; quote: string; byline: string };
 
@@ -21,7 +21,7 @@ export function getProjects(): Project[] {
     const rows = all<Row>("SELECT * FROM projects WHERE published = 1 AND verified = 1 ORDER BY completed_on DESC, id DESC");
     const images = all<ImageRow>("SELECT i.* FROM project_images i JOIN projects p ON p.id = i.project_id WHERE p.published = 1 AND p.verified = 1 ORDER BY i.position, i.id");
     return rows.map((r): Project => ({
-      slug: r.slug, title: r.title, service: r.service, location: r.location, stage: r.stage, completedOn: r.completed_on, description: r.description,
+      slug: r.slug, title: r.title, service: r.service, location: r.location, stage: r.stage, completedOn: r.completed_on, updated: r.updated_at.slice(0, 10), description: r.description,
       scope: r.scope.split("\n").map((s) => s.trim()).filter(Boolean),
       images: images.filter((i) => i.project_id === r.id).map((i) => ({ src: `/api/media/${i.id}`, alt: i.alt, width: i.width, height: i.height })),
     })).filter((p) => p.images.length);

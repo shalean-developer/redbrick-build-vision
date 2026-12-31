@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const revalidate = 3600;
 const path = "/locations/cape-town";
 export const metadata = pageMetadata(path, "Builders in Cape Town | Team Edlick Construction",
-  "Construction, tiling, renovation, waterproofing and paving across Cape Town, from the Atlantic Seaboard to the northern suburbs. What affects cost, and how to get a quote.");
+  "Builders for homes and businesses across Cape Town, from the Atlantic Seaboard to the northern suburbs. See what affects cost and how to get a quote.");
 
 export default function CapeTownPage() {
   return <LocationPage name="Cape Town" path={path} heading="Builders across Cape Town" photo="painting"

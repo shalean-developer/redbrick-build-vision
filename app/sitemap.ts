@@ -12,6 +12,8 @@ const updated = "2026-12-22";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["/", "/services", "/projects", "/about", "/contact", "/faq", "/blog", "/careers", "/locations", "/locations/cape-town",
     "/partners/shalean-cleaning-services", "/privacy-policy", "/terms-conditions",
-    ...areas.map((a) => `/locations/${a.slug}`), ...services.map((s) => `/services/${s.slug}`), ...getProjects().map((p) => `/projects/${p.slug}`)];
-  return [...paths.map((p) => ({ url: pageUrl(p), lastModified: updated })), ...blogPosts.map((p) => ({ url: pageUrl(`/blog/${p.slug}`), lastModified: p.updated }))];
+    ...areas.map((a) => `/locations/${a.slug}`), ...services.map((s) => `/services/${s.slug}`)];
+  return [...paths.map((p) => ({ url: pageUrl(p), lastModified: updated })),
+    ...getProjects().map((p) => ({ url: pageUrl(`/projects/${p.slug}`), lastModified: p.updated ?? updated })),
+    ...blogPosts.map((p) => ({ url: pageUrl(`/blog/${p.slug}`), lastModified: p.updated }))];
 }
