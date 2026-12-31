@@ -46,7 +46,7 @@ export function LocationPage({ name, path, heading, lead, photo, localTitle, loc
       </div></section>
       <section className="band"><div className="wrap">
         <div className="head"><h2>Our work</h2><p className="lead">{name === "Cape Town" ? "Photos from our jobs in and around Cape Town." : !here.length ? `These photos come from our jobs in other areas, not from ${name}.`
-          : `${here.length > 1 ? `The first ${here.length} photos show` : "The first photo shows"} our work in ${name}.${here.length < 3 ? " The rest come from other areas." : ""}`}</p></div>
+          : `${here.length > 1 ? (here.length === 2 ? "The first two photos show" : "These photos show") : "The first photo shows"} our work in ${name}.${here.length < 3 ? " The rest come from other areas." : ""}`}</p></div>
         <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
       </div></section>
       <QuoteBand title={`Planning building work in ${name}?`} about={`a project in ${name}`} />

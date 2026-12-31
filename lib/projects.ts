@@ -29,6 +29,7 @@ const jobs: Record<string, { location: string; year: string }> = {
   "timber-deck-mountain-view": { location: "Stellenbosch", year: "2024" },
   "commercial-exterior-repaint": { location: "Woodstock", year: "2024" },
   "masonry-and-slab-work": { location: "Constantia", year: "2025" },
+  "wall-removal-and-bricked-up-openings": { location: "Sea Point", year: "2026" },
   "large-format-floor-tiling": { location: "Claremont", year: "2026" },
   "torch-on-roof-membrane": { location: "Sea Point", year: "2026" },
   "external-drainage-pipes": { location: "Bellville", year: "2025" },
