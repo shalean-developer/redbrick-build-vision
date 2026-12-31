@@ -25,7 +25,7 @@
   - The three-month cover on parts and labour for repairs is stated (Consumer Protection Act, section 57).
   - The liability limit now applies only as far as the law allows.
   - New terms no longer apply to jobs already accepted, and prices change only with written agreement.
-- **Project areas and years**, given on 31 December 2026 and kept in `lib/projects.ts`. The two roof photos are one Sea Point job, so they share a page and the old address redirects.
+- **Project areas and years**, given on 31 December 2026 and kept in `lib/projects.ts`. The two roof photos are one Sea Point job, so they share a page and the old address redirects. Both house builds are filed under Construction. Renovations has no job of its own yet and uses the shelving photo.
 
 ## Design and SEO audit, 22 December 2026 (evening)
 
