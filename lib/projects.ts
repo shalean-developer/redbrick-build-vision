@@ -5,7 +5,7 @@ import painting from "@/assets/gallery/edlick-03.png";
 import decking from "@/assets/gallery/edlick-04.png";
 import paving from "@/assets/gallery/edlick-05.png";
 import waterproofing from "@/assets/gallery/edlick-06.png";
-import renovations from "@/assets/gallery/edlick-07.png";
+import masonry from "@/assets/gallery/edlick-07.png";
 import plumbing from "@/assets/gallery/edlick-08.png";
 import shelving from "@/assets/gallery/edlick-09.png";
 import coating from "@/assets/gallery/edlick-10.png";
@@ -42,9 +42,9 @@ const photo = (slug: string, title: string, service: string, src: StaticImageDat
  * exact date or outcome without a job record. New projects are added in the dashboard.
  */
 export const portfolio: Project[] = [
-  photo("brick-building-roof-trusses", "Brick building with timber roof trusses", "construction", construction,
+  photo("brick-building-roof-trusses", "Brick house with timber roof trusses", "construction", construction,
     "Four workers inside a red brick building shell under timber roof trusses",
-    "A face-brick building shell at roof stage, with the timber trusses up and the team working inside.", ["Face-brick walls", "Concrete beam and lintel work", "Timber roof trusses"]),
+    "A face-brick house at roof stage, with the timber trusses up and the team working inside.", ["Face-brick walls", "Concrete beam and lintel work", "Timber roof trusses"]),
   photo("paved-courtyard", "Two-tone block-paved courtyard", "paving", paving,
     "Two workers laying grey and sand coloured paving blocks in a walled courtyard",
     "Interlocking pavers being laid in a two-tone pattern across a walled courtyard with a vehicle gate.", ["Bedding layer", "Interlocking pavers in two colours", "Cutting in along the edges"]),
@@ -54,9 +54,9 @@ export const portfolio: Project[] = [
   photo("commercial-exterior-repaint", "Commercial building exterior repaint", "painting", painting,
     "Painters on ladders repainting a commercial corner building in blue and grey",
     "A corner building being repainted in blue and grey, with several painters working from ladders.", ["Exterior walls on two street fronts", "Ladder access", "Two-colour finish"]),
-  photo("masonry-and-slab-work", "Masonry and concrete work", "renovations", renovations,
+  photo("masonry-and-slab-work", "House brickwork and concrete", "construction", masonry,
     "Builders in hard hats laying bricks and mixing concrete inside a partly built brick structure",
-    "Brickwork and concrete under way inside an existing brick enclosure, with the team on two levels.", ["Brickwork", "Concrete mixing and placing", "Clearing and sorting of rubble"]),
+    "Brickwork and concrete under way on a house build, with the team on two levels.", ["Brickwork", "Concrete mixing and placing", "Clearing and sorting of rubble"]),
   photo("large-format-floor-tiling", "Large-format floor tiling", "tiling", tiling,
     "Workers laying large pale floor tiles across a commercial interior",
     "Large pale tiles being laid from a central line across an open interior.", ["Floor preparation", "Setting-out from a centre line", "Large-format floor tiles"]),
@@ -77,9 +77,10 @@ export const portfolio: Project[] = [
     "Built-in shelves being painted white by hand, with the timber back panel still exposed.", ["Priming and painting joinery", "Hand-finished edges"]),
 ];
 
-/** The photo that represents each service. */
-export const serviceImage = (slug: string) => portfolio.find((p) => p.service === slug)!.images[0];
+/** The job that represents each service. No portfolio job is filed under renovations, so built-in shelving, which is part of that service, stands in. */
+const example = (service: string) => portfolio.find((p) => (service === "renovations" ? p.slug === "built-in-shelving-paintwork" : p.service === service));
+export const serviceImage = (slug: string) => example(slug)!.images[0];
 
 /** 1200 x 630 crops for WhatsApp, Facebook and search previews. Dashboard projects use their own first photo. */
 export const shareImage = (projectSlug: string) => (portfolio.some((p) => p.slug === projectSlug) ? `/share/${projectSlug}.jpg` : undefined);
-export const serviceShareImage = (service: string) => { const p = portfolio.find((x) => x.service === service); return p && shareImage(p.slug); };
+export const serviceShareImage = (service: string) => { const p = example(service); return p && shareImage(p.slug); };
