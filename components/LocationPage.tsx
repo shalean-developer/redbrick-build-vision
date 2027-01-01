@@ -1,22 +1,24 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Faqs } from "./Faqs";
 import { JsonLd } from "./JsonLd";
 import { PageHead } from "./PageHead";
 import { ProjectCard } from "./ProjectCard";
 import { QuoteBand } from "./QuoteBand";
 import { serviceImage } from "@/lib/projects";
+import { faqSchema } from "@/lib/schema";
 import { pageUrl } from "@/lib/seo";
 import { getProjects } from "@/lib/server/content";
-import { getService, services } from "@/lib/services";
+import { getService, services, type Faq } from "@/lib/services";
 import { siteOrigin } from "@/lib/site";
 
 type Props = {
   name: string; path: string; heading: string; lead: string; photo: string; localTitle: string; local: string; factors: string[];
-  jobs?: { service: string; why: string }[]; nearby: React.ReactNode;
+  jobs?: { service: string; why: string }[]; faqs?: Faq[]; nearby: React.ReactNode;
 };
 
 /** Shared layout for the Cape Town page and every area page. */
-export function LocationPage({ name, path, heading, lead, photo, localTitle, local, factors, jobs, nearby }: Props) {
+export function LocationPage({ name, path, heading, lead, photo, localTitle, local, factors, jobs, faqs, nearby }: Props) {
   const place = name.startsWith("Cape Town") ? `${name}, Western Cape` : `${name}, Cape Town, Western Cape`;
   const all = getProjects();
   // Work done in this area comes first, then work for the services this page is about.
@@ -49,6 +51,7 @@ export function LocationPage({ name, path, heading, lead, photo, localTitle, loc
           : `${here.length > 1 ? (here.length === 2 ? "The first two photos show" : "These photos show") : "The first photo shows"} our work in ${name}.${here.length < 3 ? " The rest come from other areas." : ""}`}</p></div>
         <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
       </div></section>
+      {faqs && <section className="band stone"><div className="wrap split r start"><JsonLd data={faqSchema(faqs)} /><div className="flow"><h2>Questions about building in {name}</h2><p><Link href="/faq">See all questions</Link></p></div><Faqs items={faqs} /></div></section>}
       <QuoteBand title={`Planning building work in ${name}?`} about={`a project in ${name}`} />
     </>
   );

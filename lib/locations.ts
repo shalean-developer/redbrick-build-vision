@@ -1,3 +1,5 @@
+import type { Faq } from "./services";
+
 /**
  * Area pages. Each one describes what is different about building there: ground, weather, age and type of homes, and rules.
  * Do not add an area by copying another and changing the name, and do not claim finished work in an area without a real project.
@@ -6,6 +8,8 @@ export type Area = {
   slug: string; name: string; region: Region; includes: string[];
   description: string; lead: string; about: string; checks: string[];
   jobs: { service: string; why: string }[];
+  /** Questions that only make sense for this area. */
+  faqs?: Faq[];
 };
 export const regions = ["Northern suburbs", "West Coast", "City and Atlantic Seaboard", "Southern suburbs and False Bay", "Cape Flats", "Helderberg"] as const;
 export type Region = (typeof regions)[number];
@@ -13,11 +17,16 @@ export type Region = (typeof regions)[number];
 export const areas: Area[] = [
   {
     slug: "bellville", name: "Bellville", region: "Northern suburbs", includes: ["Boston", "Oakdale", "Loevenstein", "Welgemoed", "Tyger Valley"],
-    description: "Building team based in Postma Street, Bellville. Construction, tiling, painting, paving, waterproofing, renovation and plumbing work, quoted for your property.",
-    lead: "Our office is in Postma Street, Bellville. We quote for homes and business premises here and in the surrounding northern suburbs.",
+    description: "Construction company based in Postma Street, Bellville. Builders for extensions, renovations, tiling, painting, paving and plumbing, quoted for your property.",
+    lead: "We are a construction company with our office in Postma Street, Bellville. We quote for homes and business premises here and in the surrounding northern suburbs.",
     about: "Bellville mixes older family homes around Boston and Oakdale with offices, shops and flats closer to Voortrekker Road and Tyger Valley. There is no flat Bellville rate, because two similar houses can need very different preparation.",
     checks: ["Whether the work is in a home, a flat or a working business", "Access, parking, loading and working hours", "The condition of plaster, floors and pipes behind older finishes", "Whether several trades are involved"],
     jobs: [{ service: "renovations", why: "Opening up and updating older family homes, one stage at a time." }, { service: "painting", why: "Exterior and interior repaints for homes and business premises." }, { service: "paving", why: "Driveways and parking areas that have sunk or lifted." }],
+    faqs: [
+      { question: "Where is your office in Bellville?", answer: "At 17 Postma Street, Bellville. For a quote it is usually quicker to send photos and the address of the property first, so we can tell you whether a site visit is needed." },
+      { question: "Do you take on small building jobs in Bellville?", answer: "Yes, we quote for single trades such as painting, tiling or paving as well as larger building work. Tell us everything you want done, because small jobs at the same address often cost less when they are planned together." },
+      { question: "Can you work in a shop or office that stays open?", answer: "Often, yes. Noisy or dusty work can be planned outside trading hours or done one section at a time. We need to know your hours, parking and access before we price it." },
+    ],
   },
   {
     slug: "durbanville", name: "Durbanville", region: "Northern suburbs", includes: ["Sonstraal Heights", "Vierlanden", "Aurora", "Pinehurst", "Uitzicht"],
@@ -45,11 +54,16 @@ export const areas: Area[] = [
   },
   {
     slug: "kuils-river", name: "Kuils River", region: "Northern suburbs", includes: ["Highbury", "Soneike", "Sarepta", "Zevenwacht", "Haasendal"],
-    description: "Renovations, damp repairs, drainage, tiling and paving in Kuils River. How low-lying ground and hillside plots change the way a building job is prepared.",
-    lead: "From low-lying streets near the river to hillside plots at Zevenwacht.",
+    description: "Builders in Kuils River, Soneike and Haasendal for renovations, extensions, damp repairs, drainage, tiling and paving, on low-lying streets and hillside plots.",
+    lead: "Builders for homes across Kuils River, from low-lying streets near the river to Soneike, Haasendal and the hillside plots at Zevenwacht.",
     about: "The ground changes quickly here. Close to the river, water can stand after heavy rain and keep walls and floors damp from below. Up the hill, the problem is water running down onto the house. The repair is different in each case, so the first visit is about where the water comes from.",
     checks: ["Signs of damp at skirting height and under floor coverings", "Yard levels compared with the floor inside", "Where gutters and downpipes discharge", "Retaining walls and steps on sloping plots"],
     jobs: [{ service: "waterproofing", why: "Finding the source of damp before any repainting." }, { service: "plumbing", why: "Stormwater and drainage pipes that carry water away from the house." }, { service: "tiling", why: "New floors, once the base is dry and level." }],
+    faqs: [
+      { question: "Do your builders work in Soneike and Haasendal?", answer: "Yes. We quote throughout Kuils River, including Soneike, Haasendal, Highbury, Sarepta and Zevenwacht. If your home is in an estate, send us the building rules with your photos, because they can limit hours, deliveries and finishes." },
+      { question: "Why do the walls of my Kuils River house get damp in winter?", answer: "On low ground near the river, rainwater can stand against the house or rise from below. On a slope, it may be running down onto the wall. Yard levels, gutters and the damp-proof course all need checking before the wall is sealed or painted." },
+      { question: "Can you add a room to a house on a sloping plot?", answer: "Usually, but the slope changes the foundations, the drainage and sometimes calls for a retaining wall. Approved plans and an engineer's input come first, and they affect the price more than the finishes do." },
+    ],
   },
   {
     slug: "parow", name: "Parow", region: "Northern suburbs", includes: ["Parow North", "Plattekloof", "Panorama", "Churchill Estate", "Ravensmead"],
@@ -58,6 +72,10 @@ export const areas: Area[] = [
     about: "Parow has many solid older houses with timber floors, separate kitchens and pipes that have been patched over the years. Removing a wall is often the main request. A wall that carries the roof needs an engineer's design and approved plans first, and we will tell you so before you budget.",
     checks: ["Which walls carry the roof or a floor above", "Old water pipes that should be replaced while walls are open", "Timber floors: repair, level or replace", "Trading hours, dust and access for business premises"],
     jobs: [{ service: "renovations", why: "Opening kitchens and living rooms in older homes." }, { service: "plumbing", why: "Replacing tired pipework before new finishes go on." }, { service: "painting", why: "Shopfronts, offices and house exteriors." }],
+    faqs: [
+      { question: "Can I remove a wall in an older Parow house?", answer: "Many people want to open up the kitchen. First we need to know whether the wall carries the roof. If it does, an engineer designs the support and plans must be approved before the wall comes out." },
+      { question: "Should old water pipes be replaced during a renovation?", answer: "If walls or floors are already open, it is worth checking. Replacing worn pipes at that stage costs far less than breaking new tiles later." },
+    ],
   },
   {
     slug: "goodwood", name: "Goodwood", region: "Northern suburbs", includes: ["Edgemead", "Monte Vista", "Bothasig", "Thornton", "Ruyterwacht"],
@@ -133,11 +151,16 @@ export const areas: Area[] = [
   },
   {
     slug: "claremont", name: "Claremont", region: "Southern suburbs and False Bay", includes: ["Newlands", "Rondebosch", "Kenilworth", "Harfield Village", "Lansdowne"],
-    description: "Claremont, Newlands and Rondebosch building work. How heavy winter rain near the mountain affects roofs, damp and timing, and how we plan renovations.",
-    lead: "Houses, cottages and flats in Claremont, Newlands, Rondebosch and Kenilworth.",
+    description: "Builders in Claremont, Newlands and Rondebosch for renovations, extensions, roof and damp repairs, planned around heavy winter rain and tight cottage plots.",
+    lead: "Builders for houses, cottages and flats in Claremont, Newlands, Rondebosch, Kenilworth and Harfield Village.",
     about: "Newlands is known as the wettest suburb in the country, and rainfall drops quickly as you move away from the mountain. Roof and exterior work close to the slopes is best planned for the drier months. Harfield Village cottages are small and close together, so storage and access need thought.",
     checks: ["Roof valleys, chimneys and gutters before winter", "Moss and damp on shaded southern walls", "Room to store materials on small cottage plots", "Trees, tight driveways and shared access"],
     jobs: [{ service: "waterproofing", why: "Roof and wall repairs before the winter rain." }, { service: "renovations", why: "Cottage and family-home refits." }, { service: "construction", why: "Extensions planned around the wet season." }],
+    faqs: [
+      { question: "When is the best time for building work in Claremont?", answer: "Roofs, exterior walls and foundations are easier in the drier months, roughly October to April, because this side of the mountain gets heavy winter rain. Kitchens, bathrooms and other indoor work can go on all year." },
+      { question: "Can you renovate a small Harfield Village cottage?", answer: "Yes. The work itself is often simple. The space is not, so we plan where materials and rubble will go, how deliveries get in, and how the shared walls are protected." },
+      { question: "Do I need permission to change an older house in Claremont?", answer: "Buildings older than 60 years generally need a heritage permit before they are altered, and many changes also need approved building plans. Check both before the design is final, as they can take time." },
+    ],
   },
   {
     slug: "constantia", name: "Constantia", region: "Southern suburbs and False Bay", includes: ["Bergvliet", "Meadowridge", "Tokai", "Bishopscourt", "Kirstenhof"],
@@ -181,11 +204,16 @@ export const areas: Area[] = [
   },
   {
     slug: "mitchells-plain", name: "Mitchells Plain", region: "Cape Flats", includes: ["Rocklands", "Westridge", "Portlands", "Strandfontein", "Weltevreden Valley"],
-    description: "Mitchells Plain building team for extra rooms, bathrooms, boundary walls, damp and tiling. What sandy ground and shared walls mean for your project.",
-    lead: "Extra rooms, better bathrooms and solid boundary walls for Mitchells Plain and Strandfontein homes.",
+    description: "Builders in Mitchells Plain for extra rooms, bathrooms, boundary walls, damp repairs, painting and tiling. What sandy ground and shared walls mean for your job.",
+    lead: "Builders for extra rooms, better bathrooms and solid boundary walls in Mitchells Plain and Strandfontein.",
     about: "Most of Mitchells Plain was built from the 1970s, with many semi-detached and terraced homes. The ground is sand, and groundwater rises in winter. New footings need firm, compacted ground, and an extension beside a shared wall must be tied in properly, or it will crack along the join.",
     checks: ["Compaction and depth of footings in sand", "The shared wall and your neighbour's side", "Damp that appears every winter", "Which approved plans exist for earlier additions"],
     jobs: [{ service: "construction", why: "Added rooms, garages and boundary walls." }, { service: "tiling", why: "Bathrooms, kitchens and living areas." }, { service: "painting", why: "Exterior walls worn by wind-blown sand." }],
+    faqs: [
+      { question: "Can I build an extra room in Mitchells Plain in stages?", answer: "Yes. We can quote for the foundations, walls, roof and finishes as separate stages. Each stage should leave the work safe and protected from rain before you pause." },
+      { question: "Do I need approved plans for an extra room?", answer: "Yes, an added room needs building plans approved by the City of Cape Town before work starts. If earlier additions were never approved, sort that out first, because it can hold up the new plans." },
+      { question: "My house shares a wall with the neighbour. Can I still extend?", answer: "Usually. The new work has to be tied in properly and the shared wall protected. Tell your neighbour early, especially if we need access from their side." },
+    ],
   },
   {
     slug: "khayelitsha", name: "Khayelitsha", region: "Cape Flats", includes: ["Harare", "Site B", "Ilitha Park", "Makhaza", "Mandela Park"],
@@ -197,11 +225,15 @@ export const areas: Area[] = [
   },
   {
     slug: "somerset-west", name: "Somerset West", region: "Helderberg", includes: ["Helderberg Estate", "Heldervue", "Sir Lowry's Pass Village", "Firgrove", "Croydon"],
-    description: "Somerset West building and renovation quotes: mountain-side homes, estates, patios, decks and extensions, with wind and slopes considered from the start.",
-    lead: "Homes below the Helderberg, from established streets to security estates.",
+    description: "Builders in Somerset West for renovations, extensions, patios, decks and paving, in estates and on mountain-side plots, with wind and slopes considered early.",
+    lead: "Builders for homes below the Helderberg, from established streets to security estates.",
     about: "Homes on the Helderberg slopes catch strong gusts coming over the mountains, and the plots are steep in places. Roof edges, pergolas and freestanding walls need proper fixing and foundations. In estates, the design rules may decide roof type, colour and paving before you do.",
     checks: ["Fixings for roofs, pergolas and screens in strong wind", "Retaining walls and drainage behind them", "Estate design rules and contractor registration", "Travel and delivery time, planned into the programme"],
     jobs: [{ service: "construction", why: "Extensions, garages and covered patios." }, { service: "decking-flooring", why: "Decks on sloping gardens." }, { service: "paving", why: "Driveways and patios with drainage." }],
+    faqs: [
+      { question: "Do you work in Somerset West security estates?", answer: "Yes, subject to the estate's rules. Many estates register contractors, limit working hours and approve materials and colours. Send us the rules with your photos so the quote allows for them." },
+      { question: "What does the Somerset West wind change?", answer: "Roof edges, pergolas, screens and freestanding walls need stronger fixings and foundations. Painting and work at height may also have to wait for a calmer day." },
+    ],
   },
   {
     slug: "strand", name: "Strand", region: "Helderberg", includes: ["Gordon's Bay", "Lwandle", "Broadlands", "Greenways"],
