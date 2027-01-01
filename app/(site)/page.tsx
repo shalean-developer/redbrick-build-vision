@@ -10,9 +10,9 @@ import { reviewsUrl, writeReviewUrl } from "@/lib/site";
 import { getProjects, getTestimonials } from "@/lib/server/content";
 
 export const revalidate = 3600;
-export const metadata = pageMetadata("/", "Team Edlick Construction | Building & Renovations Cape Town",
-  "Bellville building team for construction, renovations, tiling, waterproofing, paving, painting, decking and plumbing across Cape Town. Request a written quote.",
-  { keywords: ["construction Cape Town", "renovations Cape Town", "building contractor Bellville", "tiling Cape Town", "waterproofing Cape Town", "paving Cape Town"] });
+export const metadata = pageMetadata("/", "Construction Company in Cape Town | Team Edlick",
+  "Construction company in Cape Town for building, renovations, tiling, waterproofing, paving, painting, decking and plumbing. Ask us for a written quote.",
+  { keywords: ["construction company Cape Town", "construction companies in Cape Town", "construction company Bellville"] });
 
 function Brick({ slug, sizes, priority }: { slug: string; sizes: string; priority?: boolean }) {
   return <Link className="brick" href={`/services/${slug}`}><Image src={serviceImage(slug).src} alt="" sizes={sizes} priority={priority} /><span>{getService(slug)!.name}</span></Link>;
@@ -31,7 +31,7 @@ export default function HomePage() {
       <section className="hero dark">
         <div className="wrap">
           <div className="words">
-            <h1>Building and renovation work in Cape Town, done in the right order</h1>
+            <h1>A Cape Town construction company that builds in the right order</h1>
             <div>
               <p className="lead">From brickwork to the last coat of paint, Team Edlick coordinates the trades your project needs. You get a written quote that says what is included and what is not.</p>
               <div className="btns"><Link className="btn" href="/contact#quote">Request a quote</Link><Link className="btn line" href="/projects">See our work</Link></div>
@@ -53,7 +53,7 @@ export default function HomePage() {
       <section className="band">
         <div className="wrap split start">
           <div className="flow">
-            <h2>A Bellville team for homes and business premises</h2>
+            <h2>A Bellville construction company for homes and business premises</h2>
             <p className="lead">Most building problems start where one trade hands over to the next: tiles laid before the waterproofing is checked, or walls closed before the pipes are tested. We plan the whole job, so each step is finished before the next one covers it.</p>
             <p><Link href="/about">More about Team Edlick</Link></p>
           </div>

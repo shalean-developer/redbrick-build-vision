@@ -23,7 +23,7 @@ export const generateStaticParams = () => services.map((s) => ({ serviceSlug: s.
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).serviceSlug);
-  return s ? pageMetadata(`/services/${s.slug}`, `${s.adjective ?? s.name} Services in Cape Town | Team Edlick`, s.summary, { keywords: s.keywords, image: serviceShareImage(s.slug) }) : {};
+  return s ? pageMetadata(`/services/${s.slug}`, s.title, s.summary, { keywords: s.keywords, image: serviceShareImage(s.slug) }) : {};
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -38,7 +38,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceSchema(s)} /><JsonLd data={faqSchema(faqs)} />
-      <PageHead title={`${s.adjective ?? s.name} services in Cape Town`} lead={s.summary} image={serviceImage(s.slug)} trail={[{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]}>
+      <PageHead title={s.heading} lead={s.summary} image={serviceImage(s.slug)} trail={[{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]}>
         <div className="btns">
           <Link className="btn" href={`/contact?service=${encodeURIComponent(s.name)}#quote`}>Request a quote</Link>
           <a className="btn line" href={whatsappUrl(s.name.toLowerCase())} target="_blank" rel="noopener noreferrer"><MessageCircle className="icon" aria-hidden />WhatsApp</a>
@@ -48,21 +48,22 @@ export default async function ServicePage({ params }: Props) {
         <div className="flow"><h2>What we do</h2><ul className="ticks">{s.scope.map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div className="flow"><h2>What you gain</h2><ul className="ticks">{s.benefits.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div></section>
-      <section className="band stone"><div className="wrap split start">
+      <section className="band stone"><div className="wrap"><div className="head"><h2>The work in more detail</h2></div><div className="reasons">{s.topics.map((x) => <div key={x.heading}><h3>{x.heading}</h3><p>{x.text}</p></div>)}</div></div></section>
+      <section className="band"><div className="wrap split start">
         <div className="flow"><h2>What affects the price</h2><p>{s.pricing}</p><p className="muted">This is guidance, not a quotation. We confirm the price once we understand the site and the scope.</p></div>
         <div className="flow"><h2>Settle this first</h2><p>{s.materials}</p>{guides.length > 0 && <div className="links">{guides.map((g) => <Link key={g.slug} href={`/blog/${g.slug}`}>{g.title}<ArrowRight className="icon" aria-hidden /></Link>)}</div>}</div>
       </div></section>
-      <section className="band"><div className="wrap">
+      <section className="band stone"><div className="wrap">
         <div className="head"><h2>{s.name} and related work from our sites</h2></div>
         <div className="projects three">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
       </div></section>
-      <section className="band stone"><div className="wrap">
+      <section className="band"><div className="wrap">
         <div className="head"><h2>{s.name} around Cape Town</h2><p className="lead">Ground, weather and building rules differ by area. See what we look at in each.</p></div>
         <div className="links areas-for">{places.map((a) => <Link key={a.slug} href={`/locations/${a.slug}`}><span>{a.name}<small>{a.jobs.find((j) => j.service === s.slug)!.why}</small></span><ArrowRight className="icon" aria-hidden /></Link>)}</div>
         <p className="more"><Link href="/locations">See all areas</Link></p>
       </div></section>
-      <section className="band"><div className="wrap"><div className="head"><h2>How we work</h2></div><ol className="steps">{process.map((x) => <li key={x.title}><h3>{x.title}</h3><p>{x.body}</p></li>)}</ol></div></section>
-      <section className="band stone"><div className="wrap split r start">
+      <section className="band stone"><div className="wrap"><div className="head"><h2>How we work</h2></div><ol className="steps">{process.map((x) => <li key={x.title}><h3>{x.title}</h3><p>{x.body}</p></li>)}</ol></div></section>
+      <section className="band"><div className="wrap split r start">
         <div className="flow"><h2>{s.name} questions</h2><p className="muted">Often planned with:</p><div className="links">{s.related.map((r) => <Link key={r} href={`/services/${r}`}>{getService(r)!.name}<ArrowRight className="icon" aria-hidden /></Link>)}</div></div>
         <Faqs items={faqs} />
       </div></section>
