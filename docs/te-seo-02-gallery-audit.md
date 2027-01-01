@@ -23,7 +23,7 @@ The 25 `public/projects/gallery/edlick-*.png` filenames are not 25 unique images
 
 ## Verified mapping
 
-The site owner confirmed that the existing site photos are genuine Team Edlick work. The 10 unique image blobs are now represented once in `lib/project-evidence.ts` and mapped using the repository's canonical service-asset assignments:
+The site owner confirmed that the existing site photos are genuine Team Edlick work. The 10 unique image blobs are now represented once in `lib/projects.ts` and mapped using the repository's canonical service-asset assignments:
 
 1. Construction
 2. Tiling
@@ -40,7 +40,7 @@ Where the repository does not contain an exact project name or suburb, the publi
 
 ## Publication rule
 
-A project image may be used as public proof only when a project evidence record exists in `lib/project-evidence.ts` with status `verified`.
+A project image may be used as public proof only when it is in `lib/projects.ts`, or when a dashboard project has been confirmed as our own work with the owner's permission.
 
 Duplicate filenames do not create additional project records. Service pages now source project-proof cards directly from the verified evidence register rather than from the old rotating/hard-coded proof grid.
 

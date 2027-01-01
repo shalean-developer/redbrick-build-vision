@@ -10,7 +10,7 @@ Canonical NAP:
 ## After every completed project
 
 1. Add one completed-job record to the project register.
-2. Upload before/during/after photos to `public/projects/evidence/<project-id>/`.
+2. Keep before, during and after photos in your own records, then upload the ones to publish on the Projects page of the dashboard.
 3. Keep customer names, phone numbers and invoice values out of public filenames.
 4. Ask the customer for an honest Google review.
 5. Record the suburb and service so genuine local case studies can be created later.
@@ -31,6 +31,7 @@ Do not offer rewards or discounts in exchange for positive reviews.
 
 ## Weekly
 
+- Put the next post from the Google posts page of the dashboard on Google Business Profile, and mark it there.
 - Add 2–5 genuine project photos to Google Business Profile when available.
 - Respond to every new Google review.
 - Check phone, hours, website and address for accuracy.

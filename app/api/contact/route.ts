@@ -1,103 +1,57 @@
 import { NextResponse } from "next/server";
+import { checkEnquiry, readEnquiry } from "@/lib/enquiry";
+import { run } from "@/lib/server/db";
+import { notifyEnquiry, storeEnquiry } from "@/lib/server/enquiries";
+import { maxFileBytes, maxFiles, sniff } from "@/lib/server/files";
+import { allow, clientAddress } from "@/lib/server/rate-limit";
+import { primaryPhoneDisplay } from "@/lib/site";
 
-const CONTACT_TO = "mredlick29@gmail.com";
-const CONTACT_FROM = "Team Edlick Website <noreply@teamedlick.co.za>";
-
-function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
+export const runtime = "nodejs";
+const fail = (status: number, error: string, fields?: object) => NextResponse.json({ error, fields }, { status });
 
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
+  // Browsers always send Origin on a cross-site POST, so another website cannot submit this form.
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (origin && URL.canParse(origin) && new URL(origin).host !== host) return fail(403, "This form can only be sent from our website.");
+  if (origin && !URL.canParse(origin)) return fail(403, "This form can only be sent from our website.");
+  const length = Number(request.headers.get("content-length"));
+  if (!length) return fail(411, "Invalid request.");
+  if (length > maxFiles * maxFileBytes + 100_000) return fail(413, "The files are too large. Send up to 5 files of 8 MB each.");
 
-  if (!apiKey) {
-    console.error("Contact form email delivery is not configured: RESEND_API_KEY is missing.");
-    return NextResponse.json(
-      { error: "Message delivery is temporarily unavailable. Please call us instead." },
-      { status: 503 },
-    );
+  let limited = false;
+  try { limited = !allow(`contact:${clientAddress(request.headers)}`, 8, 60); } catch { /* storage unavailable: handled below */ }
+  if (limited) return fail(429, `You have sent several requests. Please wait an hour, or call ${primaryPhoneDisplay}.`);
+
+  let form: FormData;
+  try { form = await request.formData(); } catch { return fail(400, "Invalid request."); }
+
+  // A hidden field that people never see. Bots that fill it get an ordinary answer and nothing is stored.
+  if (form.get("company_website")) return NextResponse.json({ ok: true, reference: "" });
+
+  const enquiry = readEnquiry((key) => form.get(key));
+  const errors = checkEnquiry(enquiry);
+  if (Object.keys(errors).length) return fail(400, "Please check the marked fields.", errors);
+
+  const uploads = form.getAll("files").filter((f): f is File => typeof f !== "string" && f.size > 0);
+  if (uploads.length > maxFiles) return fail(400, `Send up to ${maxFiles} files.`);
+  const files: { name: string; bytes: Uint8Array }[] = [];
+  for (const f of uploads) {
+    if (f.size > maxFileBytes) return fail(413, "Each file can be up to 8 MB.");
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    if (!sniff(bytes)) return fail(415, "Send photos (JPG, PNG or WebP) or PDF files only.");
+    files.push({ name: f.name, bytes });
   }
 
-  let body: unknown;
+  let stored: { id: number; ref: string } | undefined;
+  try { stored = await storeEnquiry(enquiry, files); }
+  catch (error) { console.error("Enquiry could not be stored:", error instanceof Error ? error.message : "unknown error"); }
 
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  }
-
-  if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  }
-
-  const data = body as Record<string, unknown>;
-  const name = typeof data.name === "string" ? data.name.trim() : "";
-  const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
-  const phone = typeof data.phone === "string" ? data.phone.trim() : "";
-  const message = typeof data.message === "string" ? data.message.trim() : "";
-
-  if (!name || name.length > 120 || !isEmail(email) || email.length > 254 || message.length < 2 || message.length > 5000) {
-    return NextResponse.json({ error: "Please check your name, email and message." }, { status: 400 });
-  }
-
-  if (phone.length > 50) {
-    return NextResponse.json({ error: "Please check your phone number." }, { status: 400 });
-  }
-
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safePhone = escapeHtml(phone || "Not provided");
-  const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
-
-  const resendResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: CONTACT_FROM,
-      to: [CONTACT_TO],
-      reply_to: email,
-      subject: `New Team Edlick website enquiry from ${name}`,
-      text: [
-        "New enquiry from teamedlick.co.za/contact",
-        "",
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "Not provided"}`,
-        "",
-        "Message:",
-        message,
-      ].join("\n"),
-      html: `
-        <h2>New Team Edlick website enquiry</h2>
-        <p><strong>Name:</strong> ${safeName}</p>
-        <p><strong>Email:</strong> ${safeEmail}</p>
-        <p><strong>Phone:</strong> ${safePhone}</p>
-        <p><strong>Message:</strong></p>
-        <p>${safeMessage}</p>
-      `,
-    }),
-  });
-
-  if (!resendResponse.ok) {
-    const providerError = await resendResponse.text();
-    console.error("Resend contact delivery failed", resendResponse.status, providerError);
-    return NextResponse.json(
-      { error: "We could not send your message. Please try again or call us." },
-      { status: 502 },
-    );
-  }
-
-  return NextResponse.json({ ok: true });
+  // Never tell a customer their request arrived unless it was saved or the team was emailed.
+  // Files exist only in storage, so without storage a request with files has not arrived in full.
+  if (!stored && files.length) return fail(503, `We could not save your files. Please send them on WhatsApp or call ${primaryPhoneDisplay}.`);
+  const told = await notifyEnquiry(enquiry, stored?.ref, files.length);
+  if (!stored && !told) return fail(503, `We could not receive your request. Please call ${primaryPhoneDisplay} or use WhatsApp.`);
+  if (stored && told) run("UPDATE enquiries SET notified = 1 WHERE id = ?", stored.id);
+  return NextResponse.json({ ok: true, reference: stored?.ref ?? "" });
 }

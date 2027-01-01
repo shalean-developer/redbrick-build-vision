@@ -1,21 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { Shell } from "@/components/Shell";
 
-export const metadata: Metadata = {
-  title: "404 - Page Not Found",
-  robots: { index: false, follow: true },
-};
-
+export const metadata = { title: "Page not found", robots: { index: false, follow: true } };
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <Link href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </Link>
-      </div>
-    </div>
+    <Shell>
+      <section className="band"><div className="wrap flow">
+        <h1>We cannot find that page</h1>
+        <p className="lead">The link may be old or mistyped. These should help.</p>
+        <div className="btns"><Link className="btn" href="/services">See our services</Link><Link className="btn line" href="/projects">See our projects</Link><Link className="btn line" href="/contact">Contact us</Link></div>
+      </div></section>
+    </Shell>
   );
 }
